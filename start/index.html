@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get started · Causeway Studio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/700.css">
+<style>
+:root{--navy:#0F2438;--gulf:#1B5E7A;--foam:#EEF4F6;--sand:#EFD9A7;--mango:#FFB547;--ink:#0C1B2A;--muted:#5A6B78;--line:#D5E1E6;--display:"Archivo",system-ui,sans-serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--foam);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+header{background:var(--navy);color:#fff}
+.bar{max-width:760px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;font-size:19px}
+.bar a{text-decoration:none;display:flex;align-items:center;gap:12px}
+.intro{background:var(--gulf);color:#fff;padding:52px 0 96px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,48px);line-height:1.05;letter-spacing:-.025em;margin-bottom:14px}
+.intro p{color:#D6E7EE;max-width:60ch}
+form{background:#fff;border-radius:22px;padding:36px;margin-top:-64px;box-shadow:0 20px 50px -30px rgba(15,36,56,.5)}
+fieldset{border:0;margin-bottom:26px}
+legend{font-family:var(--display);font-weight:800;font-size:22px;color:var(--navy);letter-spacing:-.01em;margin-bottom:12px}
+.field{display:grid;gap:6px;margin-bottom:15px}
+.field label{font-size:14px;font-weight:700}
+.field small{color:var(--muted);font-size:13.5px;font-weight:400}
+input,textarea,select{font:16px var(--sans);padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--gulf);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photos{background:var(--foam);border-radius:14px;padding:18px 20px;margin-bottom:24px;font-size:15.5px}
+.photos strong{display:block;margin-bottom:4px}
+.photos ul{padding-left:20px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:15px 24px;font:700 16px var(--sans);border:2px solid transparent;cursor:pointer;background:var(--mango);color:var(--ink);width:100%}
+.btn:hover{background:#FFC468}
+.btn.ghost{background:#fff;border-color:var(--line);margin-top:10px}
+#done{display:none;margin-top:22px;background:#EAF6EE;border-radius:14px;padding:18px 20px;font-size:15.5px}
+#done strong{display:block;margin-bottom:4px}
+.foot{color:var(--muted);font-size:14px;text-align:center;padding:30px 24px 50px}
+@media (max-width:560px){form{padding:24px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="/"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M1 8h32" stroke="#EFD9A7" stroke-width="3" stroke-linecap="round"/><path d="M5 8v8M13 8v8M21 8v8M29 8v8" stroke="#EFD9A7" stroke-width="2.5" stroke-linecap="round"/><path d="M1 19c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" stroke="#5FA8C2" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Causeway Studio</a></div></header>
+
+<section class="intro"><div class="wrap">
+  <h1>Let's build your website</h1>
+  <p>Fill this out and I'll have your site ready to review in about 3 days. Skip anything you're not sure about. I can fill it in from your Google listing.</p>
+</div></section>
+
+<main class="wrap">
+<form id="f">
+  <fieldset>
+    <legend>You and your business</legend>
+    <div class="field"><label for="biz">Business name</label><input id="biz" required></div>
+    <div class="two">
+      <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
+      <div class="field"><label for="phone">Best phone number</label><input id="phone" type="tel" autocomplete="tel" required></div>
+    </div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>What goes on the site</legend>
+    <div class="field"><label for="phonepub">Phone number customers should call<small> (if different)</small></label><input id="phonepub" type="tel"></div>
+    <div class="field"><label for="services">Your services<small> One per line. Add prices if you want them shown.</small></label><textarea id="services" placeholder="Weekly lawn mowing&#10;Hedge trimming&#10;Sod installation"></textarea></div>
+    <div class="field"><label for="area">Towns or areas you serve</label><input id="area" placeholder="Dunedin, Palm Harbor, Clearwater"></div>
+    <div class="field"><label for="hours">Hours</label><input id="hours" placeholder="Mon to Fri 8am to 5pm, Sat by appointment"></div>
+    <div class="field"><label for="addr">Address<small> Only if customers come to you</small></label><input id="addr"></div>
+    <div class="field"><label for="about">Anything customers should know?<small> Years in business, licensed and insured, family owned, specials</small></label><textarea id="about"></textarea></div>
+    <div class="field"><label for="social">Facebook, Instagram or booking links</label><input id="social"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Look and address</legend>
+    <div class="field"><label for="colors">Colors you like, or a website you like the look of</label><input id="colors"></div>
+    <div class="field"><label for="domain">Website address</label>
+      <select id="domain">
+        <option>I need a new one, please pick one for me</option>
+        <option>I already own one (I'll put it below)</option>
+        <option>Not sure</option>
+      </select></div>
+    <div class="field"><label for="domainname">Address you own or would like<small> optional</small></label><input id="domainname" placeholder="example.com"></div>
+  </fieldset>
+
+  <div class="photos">
+    <strong>Photos and logo</strong>
+    When you press the button, your email app opens with everything above filled in. Before you hit send, attach:
+    <ul><li>your logo, if you have one</li><li>3 to 10 photos of your work, your team or your shop</li></ul>
+    Photos from your phone are perfect. You can also text them to <a href="sms:+17276486904">(727) 648-6904</a>.
+  </div>
+
+  <button class="btn" type="submit">Open my email to send this</button>
+  <button class="btn ghost" type="button" id="copy">No email app? Copy my answers instead</button>
+  <div id="done" role="status"></div>
+</form>
+</main>
+<p class="foot">Questions? Call or text Tristan at <a href="tel:+17276486904">(727) 648-6904</a> or email <a href="mailto:tristan@causewaystudiofl.com">tristan@causewaystudiofl.com</a></p>
+
+<script>
+(function(){
+  var TO='tristan@causewaystudiofl.com';
+  var F=[['biz','Business'],['name','Name'],['phone','Phone'],['email','Email'],['phonepub','Phone for customers'],['services','Services'],['area','Service area'],['hours','Hours'],['addr','Address'],['about','About'],['social','Links'],['colors','Colors / style'],['domain','Website address'],['domainname','Domain']];
+  function text(){return F.map(function(x){var v=document.getElementById(x[0]).value.trim();return v?x[1]+':\n'+v+'\n':''}).filter(Boolean).join('\n')+'\n(Logo and photos attached)';}
+  var done=document.getElementById('done');
+  function show(h){done.innerHTML=h;done.style.display='block';done.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var biz=document.getElementById('biz').value.trim();
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent('Website info: '+biz)+'&body='+encodeURIComponent(text());
+    show('<strong>Your email should be open now.</strong>Attach your logo and photos, then press send. If nothing opened, use the "Copy my answers" button and paste them into an email to '+TO+' or a text to (727) 648-6904.');
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=text();
+    function ok(){show('<strong>Copied.</strong>Paste it into an email to '+TO+' or a text to (727) 648-6904, and include your photos.');}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copy this:',t)})}else{prompt('Copy this:',t)}
+  });
+})();
+</script>
+</body>
+</html>
