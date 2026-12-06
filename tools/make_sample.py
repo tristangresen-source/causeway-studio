@@ -177,7 +177,7 @@ footer{{background:#111;color:#aaa;font-size:14px;padding:26px 0}}footer .wrap{{
 @media(max-width:900px){{.split,ul.svc{{grid-template-columns:1fr}}.gal{{grid-template-columns:1fr 1fr}}.gal img{{height:200px}}.gal img:first-child{{grid-column:span 2}}}}
 @media(max-width:560px){{body{{font-size:16px}}section{{padding:70px 0}}.hero .wrap{{padding-top:70px;padding-bottom:70px}}.nav .btn{{display:none}}}}
 </style></head><body>
-<div class="sample-bar">Sample design for {e(name)} by <a href="https://causeway-studio.onrender.com/">Causeway Studio</a>. Not the official website yet. Photos are placeholders.</div>
+<div class="sample-bar">Sample design for {e(name)} by <a href="https://causewaystudiofl.com/">Causeway Studio</a>. Not the official website yet. Photos are placeholders.</div>
 <header><div class="wrap nav"><a class="brand" href="#top">{e(name)}</a>{f'<a class="btn main" href="tel:{tel}">{e(phone)}</a>' if phone else ''}</div></header>
 <main id="top">
 <section class="hero" style="padding:0"><img src="{imgs[0]}" alt=""><div class="wrap">
@@ -196,7 +196,7 @@ footer{{background:#111;color:#aaa;font-size:14px;padding:26px 0}}footer .wrap{{
 <label>Name<input required></label><label>Phone<input type="tel" required></label><label>How can we help?<textarea rows="3"></textarea></label>
 <button class="btn main" type="submit">Send request</button><p class="note" hidden>This is a sample, so the form doesn't send yet. On the live site, requests go straight to your phone.</p></form></div></section>
 </main>
-<footer><div class="wrap"><span>© {e(name)}</span><span>Sample by <a href="https://causeway-studio.onrender.com/">Causeway Studio</a></span></div></footer>
+<footer><div class="wrap"><span>© {e(name)}</span><span>Sample by <a href="https://causewaystudiofl.com/">Causeway Studio</a></span></div></footer>
 </body></html>"""
     (out / "index.html").write_text(page, encoding="utf-8")
     return out
@@ -207,4 +207,4 @@ if __name__ == "__main__":
     lead = json.loads(Path(sys.argv[1]).read_text())
     style = sys.argv[sys.argv.index("--style") + 1] if "--style" in sys.argv else None
     out = build(lead, style)
-    print(f"Built {out.relative_to(ROOT)}/index.html  ->  https://causeway-studio.onrender.com/{out.relative_to(ROOT).as_posix()}/")
+    print(f"Built {out.relative_to(ROOT)}/index.html  ->  https://causewaystudiofl.com/{out.relative_to(ROOT).as_posix()}/")
