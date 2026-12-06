@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gulfside Lawn &amp; Landscape · Palm Harbor, FL (demo)</title>
+<meta name="description" content="A demo lawn care website by Causeway Studio. Gulfside Lawn & Landscape is a fictional business.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/public-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/public-sans@5/600.css">
+<style>
+:root{
+  --pine:#1D3A28; --pine-2:#28503A; --lawn:#8DBF4C; --lawn-2:#7AAE3B; --mint:#F2F6EE;
+  --sky:#DCEEF0; --ink:#13201A; --muted:#55645B; --sun:#F4C95D;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --sans:"Public Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--mint);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.demo-bar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 16px}
+.demo-bar a{color:var(--lawn)}
+
+.site-header{position:sticky;top:0;z-index:20;background:var(--pine);color:#fff;transition:box-shadow .3s}
+.site-header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.4)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:repeating-linear-gradient(90deg,var(--lawn) 0 8px,var(--lawn-2) 8px 16px)}
+.brand-text{font-family:var(--display);font-weight:800;font-size:21px;line-height:1;letter-spacing:-.01em}
+.brand-text small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:#B9CDBF;margin-top:4px;letter-spacing:0}
+.site-nav{display:flex;align-items:center;gap:28px}
+.site-nav a{text-decoration:none;font-size:15px;color:#E4EEE7}
+.site-nav a:hover{color:var(--lawn)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:15px 24px;font:600 15.5px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s}
+.btn:active{transform:translateY(1px)}
+.btn-lawn{background:var(--lawn);color:var(--ink)}
+.btn-lawn:hover{background:#9ED05A}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.site-nav .btn{padding:11px 18px}
+.nav-phone{font-weight:600;color:#fff!important}
+.menu-toggle{display:none;background:none;border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:8px 14px;font:600 14px var(--sans);color:#fff}
+
+/* hero */
+.hero{position:relative;color:#fff;min-height:min(88vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:var(--pine)}
+.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,30,20,.86) 0%,rgba(14,30,20,.55) 45%,rgba(14,30,20,.05) 80%),linear-gradient(0deg,rgba(14,30,20,.55),transparent 40%)}
+.hero-inner{position:relative;z-index:1;padding-top:120px;padding-bottom:110px;width:100%}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,7.2vw,104px);line-height:.95;letter-spacing:-.035em;max-width:9.5em}
+.hero p{font-size:20px;max-width:30em;margin:28px 0 36px;color:#E2ECE5}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;font-size:15px;color:#CFE0D4}
+.hero-proof b{color:#fff}
+.stripes{height:34px;background:repeating-linear-gradient(90deg,var(--lawn) 0 64px,var(--lawn-2) 64px 128px)}
+@media (prefers-reduced-motion:no-preference){
+  .stripes{background-size:200% 100%;animation:mow 2.2s cubic-bezier(.3,.6,.2,1) both}
+  .hero h1{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero p,.hero-actions,.hero-proof{animation:up .9s cubic-bezier(.2,.7,.2,1) .15s both}
+}
+@keyframes mow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+
+section{padding:110px 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.03em;color:var(--pine)}
+.lead{font-size:19px;color:var(--muted);max-width:34em;margin-top:18px}
+
+/* plans */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.plan{background:#fff;border-radius:18px;padding:34px 30px;display:flex;flex-direction:column;border:2px solid transparent}
+.plan.featured{background:var(--pine);color:#fff;border-color:var(--pine)}
+.plan h3{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.01em}
+.plan .who{color:var(--muted);font-size:15px;margin-top:4px}
+.plan.featured .who{color:#B9CDBF}
+.price{font-family:var(--display);font-weight:800;font-size:54px;letter-spacing:-.03em;margin:22px 0 4px;line-height:1}
+.price small{font-family:var(--sans);font-weight:400;font-size:16px;letter-spacing:0;color:var(--muted)}
+.plan.featured .price small{color:#B9CDBF}
+.plan ul{list-style:none;margin:22px 0 30px;display:grid;gap:10px;font-size:15.5px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:10px;border-left:3px solid var(--lawn-2);border-bottom:3px solid var(--lawn-2);transform:rotate(-45deg)}
+.plan.featured li::before{border-color:var(--lawn)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan:not(.featured) .btn{background:var(--mint);color:var(--pine)}
+.plan:not(.featured) .btn:hover{background:var(--sky)}
+.tag{align-self:flex-start;background:var(--sun);color:var(--ink);font-weight:600;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.plans-note{margin-top:22px;color:var(--muted);font-size:15px}
+
+/* services split */
+.split{background:#fff}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.photo-stack{position:relative;padding:0 0 70px 0}
+.photo-stack .a{border-radius:20px;overflow:hidden;aspect-ratio:4/5;width:78%}
+.photo-stack .b{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1;border-radius:20px;overflow:hidden;border:8px solid #fff}
+.photo-stack img{width:100%;height:100%;object-fit:cover}
+.svc-list{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.svc h3{font-family:var(--display);font-weight:700;font-size:20px;color:var(--pine)}
+.svc p{font-size:15.5px;color:var(--muted);margin-top:4px}
+
+/* process */
+.process{background:var(--pine);color:#fff}
+.process h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border-top:2px solid rgba(255,255,255,.18)}
+.step{padding:34px 34px 0 0}
+.step + .step{padding-left:34px;border-left:2px solid rgba(255,255,255,.18)}
+.step .num{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;color:var(--lawn);letter-spacing:-.04em}
+.step h3{font-family:var(--display);font-weight:700;font-size:23px;margin:16px 0 8px}
+.step p{color:#C9DACE;font-size:16px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:16px;margin-top:52px}
+.gal figure{border-radius:16px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .big{grid-row:span 2}
+
+/* area */
+.area{background:var(--sky)}
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.towns span{background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;color:var(--pine)}
+.quote-list{display:grid;gap:18px}
+.q{background:#fff;border-radius:16px;padding:26px 28px}
+.q p{font-size:17.5px}
+.q .stars{color:#D99A1E;letter-spacing:2px;margin-bottom:8px}
+.q cite{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:10px}
+.small-note{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+/* quote form */
+.cta-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.contact-card{margin-top:30px;display:grid;gap:14px;font-size:17px}
+.contact-card a{font-weight:600;color:var(--pine)}
+.hours{color:var(--muted);font-size:15.5px}
+form.demo-form{background:#fff;border-radius:22px;padding:38px;box-shadow:0 30px 60px -40px rgba(19,32,26,.5)}
+form.demo-form h3{font-family:var(--display);font-weight:800;font-size:30px;color:var(--pine);letter-spacing:-.02em}
+form.demo-form > p{color:var(--muted);font-size:15px;margin:4px 0 22px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:14px;font-weight:600}
+.field input,.field select{font:16px var(--sans);padding:13px 15px;border:2px solid #D6E0D8;border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--lawn-2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{margin-top:14px;font-size:14px;background:var(--mint);border-radius:10px;padding:12px 14px}
+form.demo-form .btn{width:100%;justify-content:center}
+
+footer{background:var(--ink);color:#93A69A;font-size:14px;padding:30px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+
+@media (max-width:980px){
+  .plans-grid,.steps{grid-template-columns:1fr}
+  .step,.step + .step{padding:28px 0;border-left:0;border-bottom:2px solid rgba(255,255,255,.18)}
+  .split-grid,.area-grid,.cta-grid{grid-template-columns:1fr;gap:48px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal figure{aspect-ratio:4/3}.gal .big{grid-row:auto;grid-column:span 2}
+}
+@media (max-width:860px){
+  .menu-toggle{display:block}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:76px;background:var(--pine);flex-direction:column;align-items:stretch;padding:8px 28px 24px;gap:0}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .site-nav .btn{margin-top:14px;justify-content:center;border-bottom:0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:76px 0}
+  .hero-inner{padding-top:90px;padding-bottom:70px}
+  .hero::after{background:linear-gradient(0deg,rgba(14,30,20,.92) 10%,rgba(14,30,20,.45) 70%,rgba(14,30,20,.3))}
+  .svc-list,.two{grid-template-columns:1fr}
+  form.demo-form{padding:26px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website by <a href="/">Causeway Studio</a>. Gulfside Lawn &amp; Landscape is a made-up business, so names, reviews and prices are examples.</div>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Gulfside Lawn<small>&amp; Landscape · Palm Harbor</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="site-nav" id="nav">
+      <a href="#plans">Plans</a>
+      <a href="#services">Services</a>
+      <a href="#work">Our work</a>
+      <a href="#area">Service area</a>
+      <a class="nav-phone" href="tel:+17275550188">(727) 555-0188</a>
+      <a class="btn btn-lawn" href="#quote">Get a free quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img src="img/hero.jpg" alt="Bright Florida home with palm trees, a pool and a trimmed lawn" width="2000" height="1333">
+    <div class="wrap hero-inner">
+      <h1>The best-kept yard on the street.</h1>
+      <p>Weekly mowing, edging and hedge work for homes from Palm Harbor to Dunedin. Same crew every visit, and we text you when we're done.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lawn" href="#quote">Get a free quote</a>
+        <a class="btn btn-ghost" href="#plans">See lawn plans</a>
+      </div>
+      <div class="hero-proof"><span><b>4.9 stars</b> on Google</span><span><b>Licensed and insured</b> in Pinellas</span><span><b>No contracts</b>, cancel any time</span></div>
+    </div>
+  </section>
+  <div class="stripes" aria-hidden="true"></div>
+
+  <section id="plans">
+    <div class="wrap">
+      <h2>Simple lawn plans</h2>
+      <p class="lead">Priced for a typical quarter-acre lot. Bigger yard or a corner lot? We'll quote it exactly after a quick look.</p>
+      <div class="plans-grid">
+        <div class="plan">
+          <h3>Every other week</h3>
+          <p class="who">For slower-growing lawns and winter months.</p>
+          <div class="price">$55<small> per visit</small></div>
+          <ul><li>Mow front and back</li><li>Edge driveway and walks</li><li>String-trim beds and fences</li><li>Blow off all hard surfaces</li></ul>
+          <a class="btn" href="#quote">Choose this plan</a>
+        </div>
+        <div class="plan featured">
+          <span class="tag">Most popular</span>
+          <h3>Weekly</h3>
+          <p class="who">St. Augustine grows fast from April to October.</p>
+          <div class="price">$45<small> per visit</small></div>
+          <ul><li>Everything in every-other-week</li><li>Same crew each week</li><li>Text when the job is finished</li><li>Free hedge touch-up once a month</li></ul>
+          <a class="btn btn-lawn" href="#quote">Choose this plan</a>
+        </div>
+        <div class="plan">
+          <h3>Full care</h3>
+          <p class="who">Lawn, beds and shrubs handled for you.</p>
+          <div class="price">$165<small> per month</small></div>
+          <ul><li>Weekly mowing and edging</li><li>Hedge and shrub trimming</li><li>Weed control in beds</li><li>Fresh mulch twice a year</li></ul>
+          <a class="btn" href="#quote">Choose this plan</a>
+        </div>
+      </div>
+      <p class="plans-note">One-time cleanups start at $150. Prices are examples for this demo.</p>
+    </div>
+  </section>
+
+  <section class="split" id="services">
+    <div class="wrap split-grid">
+      <div class="photo-stack">
+        <div class="a"><img src="img/hedge.jpg" alt="Gloved hands trimming a hedge with shears" loading="lazy"></div>
+        <div class="b"><img src="img/plant.jpg" alt="Hands planting a seedling in fresh soil" loading="lazy"></div>
+      </div>
+      <div>
+        <h2>More than mowing</h2>
+        <p class="lead">When the lawn looks good, the beds and hedges have to keep up. We handle the whole yard.</p>
+        <div class="svc-list">
+          <div class="svc"><h3>Hedges and shrubs</h3><p>Clean lines on viburnum, ligustrum and podocarpus.</p></div>
+          <div class="svc"><h3>Mulch and rock</h3><p>Fresh beds in a day, with edging that holds.</p></div>
+          <div class="svc"><h3>Sod replacement</h3><p>Brown patches swapped for healthy St. Augustine.</p></div>
+          <div class="svc"><h3>Yard cleanups</h3><p>Overgrown, storm debris or move-in ready.</p></div>
+          <div class="svc"><h3>Palm trimming</h3><p>Dead fronds and seed pods removed safely.</p></div>
+          <div class="svc"><h3>Irrigation checks</h3><p>Broken heads and dry spots found and fixed.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="wrap">
+      <h2>Getting started takes a week</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Send your address</h3><p>Fill in the form or call. We look at your yard on satellite and text a price the same day.</p></div>
+        <div class="step"><div class="num">2</div><h3>Pick your day</h3><p>Choose a plan and a regular service day that works for your street.</p></div>
+        <div class="step"><div class="num">3</div><h3>We take it from there</h3><p>Your crew shows up on schedule and texts a photo when the yard is done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Recent yards</h2>
+      <p class="lead">A few properties we keep up around north Pinellas.</p>
+      <div class="gal">
+        <figure class="big"><img src="img/house.jpg" alt="Modern home with a wide, freshly mowed lawn at dusk" loading="lazy"></figure>
+        <figure><img src="img/grass.jpg" alt="Close-up of thick, healthy grass" loading="lazy"></figure>
+        <figure><img src="img/path.jpg" alt="Garden path lined with trimmed hedges and flowers" loading="lazy"></figure>
+        <figure><img src="img/garden.jpg" alt="Lush green backyard garden" loading="lazy"></figure>
+        <figure><img src="img/villa.jpg" alt="White coastal home with neat landscaping" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="wrap area-grid">
+      <div>
+        <h2>Where we mow</h2>
+        <p class="lead">Our crews run routes through these neighborhoods every week.</p>
+        <div class="towns"><span>Palm Harbor</span><span>Dunedin</span><span>Ozona</span><span>Crystal Beach</span><span>East Lake</span><span>Tarpon Springs</span><span>Countryside</span><span>Safety Harbor</span></div>
+      </div>
+      <div>
+        <div class="quote-list">
+          <div class="q"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“They show up the same morning every week and the edging is perfect. Our HOA finally stopped sending letters.”</p><cite>Example review</cite></div>
+          <div class="q"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Got a price by text in an hour. The photo when they finish is a nice touch since we work all day.”</p><cite>Example review</cite></div>
+        </div>
+        <p class="small-note">On a real site, these are the business's actual Google reviews.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <div class="wrap cta-grid">
+      <div>
+        <h2>Get a free quote</h2>
+        <p class="lead">Send your address and we'll text you a price today. No visit needed for most yards.</p>
+        <div class="contact-card">
+          <a href="tel:+17275550188">(727) 555-0188</a>
+          <span>Palm Harbor, FL 34683</span>
+          <span class="hours">Crews out Monday to Saturday, 7am to 5pm</span>
+        </div>
+      </div>
+      <form class="demo-form">
+        <h3>Your yard</h3>
+        <p>Takes about a minute.</p>
+        <div class="two">
+          <div class="field"><label for="n">Name</label><input id="n" autocomplete="name" required></div>
+          <div class="field"><label for="p">Mobile number</label><input id="p" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="a">Street address</label><input id="a" autocomplete="street-address" required></div>
+        <div class="field"><label for="s">What do you need?</label><select id="s"><option>Weekly mowing</option><option>Every-other-week mowing</option><option>Full yard care</option><option>One-time cleanup</option><option>Hedges, mulch or sod</option></select></div>
+        <button class="btn btn-lawn" type="submit">Text me a price</button>
+        <p class="form-note" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span data-year></span> Gulfside Lawn &amp; Landscape (fictional)</span>
+    <span>Website by <a href="/">Causeway Studio</a>, Dunedin</span>
+  </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>

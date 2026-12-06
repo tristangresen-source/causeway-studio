@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Marlowe &amp; Moss Hair Studio · Dunedin, FL (demo)</title>
+<meta name="description" content="A demo salon website by Causeway Studio. Marlowe & Moss is a fictional business.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<style>
+:root{
+  --plum:#2E1A2B; --plum-2:#4A2C45; --blush:#E9C8C0; --blush-2:#F6E4DE;
+  --moss:#5F6B4C; --ivory:#FBF7F5; --ink:#221A20; --muted:#6E6169;
+  --serif:"Fraunces",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+  --wrap:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+.demo-bar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px 16px}
+.demo-bar a{color:var(--blush);text-underline-offset:2px}
+
+.site-header{position:sticky;top:0;z-index:20;background:rgba(251,247,245,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+.site-header.scrolled{box-shadow:0 1px 0 rgba(46,26,43,.12)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{text-decoration:none;font-family:var(--serif);font-size:25px;letter-spacing:-.01em;color:var(--plum);line-height:1}
+.brand em{font-style:italic;color:var(--moss)}
+.brand small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
+.site-nav{display:flex;align-items:center;gap:30px}
+.site-nav a{text-decoration:none;font-size:15px;color:var(--ink)}
+.site-nav a:hover{color:var(--moss)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 26px;font:600 15px var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn-plum{background:var(--plum);color:#fff}
+.btn-plum:hover{background:var(--plum-2)}
+.btn-line{border-color:var(--plum);color:var(--plum);background:transparent}
+.btn-line:hover{background:var(--plum);color:#fff}
+.site-nav .btn{padding:11px 22px;color:#fff}
+.menu-toggle{display:none;background:none;border:1.5px solid var(--plum);border-radius:999px;padding:8px 16px;font:600 14px var(--sans);color:var(--plum)}
+
+/* hero */
+.hero{padding:56px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:end}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,92px);line-height:1;letter-spacing:-.025em;color:var(--plum)}
+.hero h1 .line2{display:block;font-style:italic;color:var(--moss);padding-left:.9em}
+.hero p.lede{font-size:19px;color:var(--muted);max-width:30em;margin:30px 0 34px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-meta{display:flex;gap:34px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(46,26,43,.14);font-size:14.5px;color:var(--muted)}
+.hero-meta strong{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--plum);line-height:1.1}
+.arch{border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--blush)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero-art{position:relative}
+.hero-art .arch{aspect-ratio:4/5.3}
+.hero-art .badge{position:absolute;left:-36px;bottom:42px;background:var(--ivory);border-radius:18px;padding:16px 20px;box-shadow:0 18px 40px -18px rgba(46,26,43,.45);font-size:14px;max-width:220px}
+.hero-art .badge b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;color:var(--plum)}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero p.lede,.hero-actions,.hero-meta{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero p.lede{animation-delay:.12s}.hero-actions{animation-delay:.22s}.hero-meta{animation-delay:.32s}
+  .hero-art .arch{clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px);animation:reveal 1.3s cubic-bezier(.7,0,.2,1) .1s forwards}
+}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes reveal{to{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}}
+
+section{padding:110px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,58px);line-height:1.05;letter-spacing:-.02em;color:var(--plum)}
+.section-head p{max-width:27em;color:var(--muted)}
+
+/* intro */
+.intro{background:var(--plum);color:#F3E8EC}
+.intro-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.intro .arch{aspect-ratio:3/4}
+.intro h2{color:#fff}
+.intro p{font-size:18.5px;margin-top:24px;max-width:34em;color:#E7D6DD}
+.intro .sig{margin-top:34px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--blush)}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 90px}
+.menu-group h3{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--plum);margin:0 0 14px}
+.menu-group + .menu-group{}
+.menu-col{display:flex;flex-direction:column;gap:46px}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;padding:13px 0}
+.item .name{font-weight:600}
+.item .dots{border-bottom:1.5px dotted rgba(46,26,43,.3);transform:translateY(-5px)}
+.item .price{font-family:var(--serif);font-size:20px;color:var(--plum)}
+.item .desc{grid-column:1/-1;color:var(--muted);font-size:15px;margin-top:-4px}
+.menu-note{margin-top:50px;padding:22px 26px;background:var(--blush-2);border-radius:16px;color:var(--plum);font-size:15.5px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* gallery */
+.gallery{padding-top:0}
+.g-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;align-items:end}
+.g-grid figure{overflow:hidden}
+.g-grid img{width:100%;height:100%;object-fit:cover}
+.g1{grid-column:span 4;aspect-ratio:3/4}
+.g2{grid-column:span 5;aspect-ratio:5/4;border-radius:18px}
+.g3{grid-column:span 3;aspect-ratio:3/4.4}
+.g4{grid-column:span 7;aspect-ratio:16/9;border-radius:18px}
+.g5{grid-column:span 5;aspect-ratio:5/4}
+
+/* stylists */
+.team{background:var(--blush-2)}
+.team-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.team-photo{border-radius:22px;overflow:hidden;aspect-ratio:5/4}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.people{margin-top:34px;display:grid;gap:22px}
+.person{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.person .mono{width:52px;height:52px;border-radius:50%;background:var(--plum);color:var(--blush);display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+.person b{font-size:17px}
+.person span{display:block;color:var(--muted);font-size:15px}
+
+/* reviews */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.review{padding:34px 0 0;border-top:1.5px solid var(--plum)}
+.review blockquote{font-family:var(--serif);font-size:21px;line-height:1.4;color:var(--plum)}
+.review cite{display:block;margin-top:20px;font-style:normal;color:var(--muted);font-size:14.5px}
+.stars{color:var(--moss);letter-spacing:2px;font-size:15px;margin-bottom:14px}
+.review-note{margin-top:30px;font-size:13.5px;color:var(--muted)}
+
+/* visit */
+.visit{background:var(--ink);color:#EDE3E7}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.visit h2{color:#fff}
+.hours{margin-top:30px;width:100%;max-width:420px;border-collapse:collapse}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}
+.hours td:last-child{text-align:right;color:#fff}
+.hours tr.closed td:last-child{color:#A8979F}
+.contact-lines{margin-top:30px;display:grid;gap:6px;font-size:17px}
+.contact-lines a{color:var(--blush)}
+form.demo-form{background:var(--ivory);color:var(--ink);border-radius:24px;padding:38px}
+form.demo-form h3{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--plum);margin-bottom:6px}
+form.demo-form > p{color:var(--muted);font-size:15px;margin-bottom:24px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:14px;font-weight:600}
+.field input,.field select,.field textarea{font:16px var(--sans);padding:13px 15px;border:1.5px solid rgba(46,26,43,.2);border-radius:12px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--moss)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{margin-top:14px;font-size:14px;background:var(--blush-2);border-radius:10px;padding:12px 14px;color:var(--plum)}
+
+footer{background:var(--ink);color:#A8979F;font-size:14px;border-top:1px solid rgba(255,255,255,.1);padding:30px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#EDE3E7}
+
+@media (max-width:960px){
+  .hero-grid,.intro-grid,.team-grid,.visit-grid,.menu-grid{grid-template-columns:1fr;gap:48px}
+  .hero-art{max-width:460px}
+  .hero-art .badge{left:16px}
+  .reviews-grid{grid-template-columns:1fr}
+  .section-head{flex-direction:column;align-items:start}
+  .g-grid{grid-template-columns:repeat(6,1fr)}
+  .g1,.g2,.g3,.g5{grid-column:span 3}.g4{grid-column:span 6}
+}
+@media (max-width:820px){
+  .menu-toggle{display:block}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:78px;background:var(--ivory);flex-direction:column;align-items:stretch;padding:12px 28px 26px;gap:4px;box-shadow:0 20px 30px -20px rgba(0,0,0,.25)}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:12px 0;border-bottom:1px solid rgba(46,26,43,.1)}
+  .site-nav .btn{margin-top:12px;border-bottom:0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  section{padding:76px 0}
+  .wrap{padding:0 20px}
+  .hero{padding:34px 0 64px}
+  .hero h1 .line2{padding-left:0}
+  .hero-meta{gap:22px;flex-wrap:wrap}
+  .two{grid-template-columns:1fr}
+  form.demo-form{padding:26px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website by <a href="/">Causeway Studio</a>. Marlowe &amp; Moss is a made-up salon, so names, reviews and prices are examples.</div>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top">Marlowe <em>&amp;</em> Moss<small>Hair studio in downtown Dunedin</small></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="site-nav" id="nav">
+      <a href="#services">Services</a>
+      <a href="#work">Our work</a>
+      <a href="#stylists">Stylists</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-plum" href="#book">Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Hair that feels like you, <span class="line2">on your best day.</span></h1>
+        <p class="lede">Lived-in color, precise cuts and blowouts that last through a humid Florida week. A small, calm studio two blocks from the Pinellas Trail.</p>
+        <div class="hero-actions">
+          <a class="btn btn-plum" href="#book">Book a visit</a>
+          <a class="btn btn-line" href="#services">See services and prices</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>4.9</strong>Google rating</div>
+          <div><strong>3</strong>Senior stylists</div>
+          <div><strong>Tue–Sat</strong>Evenings until 7</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="arch"><img src="img/hero.jpg" alt="Bright salon with styling chairs and round mirrors" width="1000" height="1300"></div>
+        <div class="badge"><b>New guests</b>Free 15-minute color consult before your first appointment.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="wrap intro-grid">
+      <div class="arch"><img src="img/blow.jpg" alt="Stylist blow-drying a client's hair" loading="lazy"></div>
+      <div>
+        <h2>One chair, one guest, no rushing.</h2>
+        <p>Every appointment starts with a real conversation about how you wear your hair day to day. Then we plan the cut or color around that, not around a trend.</p>
+        <p>We book with breathing room, so you're never double-booked against someone else's foils. You'll leave knowing exactly how to style it at home.</p>
+        <p class="sig">Jess Marlowe, owner</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Services and prices</h2>
+        <p>Prices start where shown and depend on length and thickness. We'll always confirm the total before we begin.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-col">
+          <div class="menu-group">
+            <h3>Cuts and styling</h3>
+            <div class="item"><span class="name">Women's cut and style</span><span class="dots"></span><span class="price">$65+</span><span class="desc">Consultation, wash, precision cut and finish.</span></div>
+            <div class="item"><span class="name">Men's cut</span><span class="dots"></span><span class="price">$35</span><span class="desc">Clipper or scissor work, hot towel and style.</span></div>
+            <div class="item"><span class="name">Blowout</span><span class="dots"></span><span class="price">$45</span><span class="desc">Smooth or bouncy, built to hold in the humidity.</span></div>
+            <div class="item"><span class="name">Kids' cut (12 and under)</span><span class="dots"></span><span class="price">$25</span></div>
+          </div>
+          <div class="menu-group">
+            <h3>Events</h3>
+            <div class="item"><span class="name">Bridal and event styling</span><span class="dots"></span><span class="price">$95+</span><span class="desc">Trial runs and on-site styling for wedding parties.</span></div>
+          </div>
+        </div>
+        <div class="menu-col">
+          <div class="menu-group">
+            <h3>Color</h3>
+            <div class="item"><span class="name">Single-process color</span><span class="dots"></span><span class="price">$90+</span><span class="desc">Root touch-up or all-over color.</span></div>
+            <div class="item"><span class="name">Balayage</span><span class="dots"></span><span class="price">$185+</span><span class="desc">Hand-painted, soft grow-out, includes toner.</span></div>
+            <div class="item"><span class="name">Partial highlights</span><span class="dots"></span><span class="price">$120+</span></div>
+            <div class="item"><span class="name">Gloss or toner</span><span class="dots"></span><span class="price">$40</span><span class="desc">Adds shine and refreshes faded color.</span></div>
+          </div>
+          <div class="menu-group">
+            <h3>Treatments</h3>
+            <div class="item"><span class="name">Keratin smoothing</span><span class="dots"></span><span class="price">$250+</span><span class="desc">Cuts frizz for up to four months.</span></div>
+            <div class="item"><span class="name">Deep conditioning</span><span class="dots"></span><span class="price">$30</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-note"><span>Not sure what to book? Start with a free 15-minute consult.</span><a class="btn btn-plum" href="#book">Book a consult</a></div>
+    </div>
+  </section>
+
+  <section class="gallery" id="work" aria-label="Our work">
+    <div class="wrap">
+      <div class="section-head"><h2>Inside the studio</h2><p>Natural light, quiet music and good coffee. Park on Main Street or in the lot behind the building.</p></div>
+      <div class="g-grid">
+        <figure class="g1 arch"><img src="img/hair.jpg" alt="Long wavy brunette hair after a color appointment" loading="lazy"></figure>
+        <figure class="g2"><img src="img/chairs.jpg" alt="Row of styling chairs facing mirrors" loading="lazy"></figure>
+        <figure class="g3 arch"><img src="img/wash.jpg" alt="Client at the shampoo bowl" loading="lazy"></figure>
+        <figure class="g4"><img src="img/studio.jpg" alt="Salon stations with round mirrors" loading="lazy"></figure>
+        <figure class="g5 arch"><img src="img/tools.jpg" alt="Brushes, combs and a hair dryer" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="stylists">
+    <div class="wrap team-grid">
+      <div class="team-photo"><img src="img/team.jpg" alt="The Marlowe and Moss stylists" loading="lazy"></div>
+      <div>
+        <h2>Meet your stylists</h2>
+        <div class="people">
+          <div class="person"><div class="mono">J</div><div><b>Jess Marlowe</b><span>Owner and colorist. Balayage, blondes and color corrections.</span></div></div>
+          <div class="person"><div class="mono">A</div><div><b>Ana Ruiz</b><span>Precision cuts, curly hair and short styles.</span></div></div>
+          <div class="person"><div class="mono">K</div><div><b>Kendall Moss</b><span>Bridal styling, blowouts and keratin treatments.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head"><h2>What guests say</h2></div>
+      <div class="reviews-grid">
+        <div class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Jess listened to everything I said about hating brassy tones and nailed it. Three months later it still looks good.”</blockquote><cite>Example review</cite></div>
+        <div class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“First blowout I've had that survived a beach day in Dunedin. The studio is so calm.”</blockquote><cite>Example review</cite></div>
+        <div class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Ana is the only person I trust with my curls. Booking online takes thirty seconds.”</blockquote><cite>Example review</cite></div>
+      </div>
+      <p class="review-note">On a real site, this section shows the business's actual Google reviews.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <h2>Visit the studio</h2>
+        <div class="contact-lines">
+          <span>312 Main Street, Dunedin, FL</span>
+          <a href="tel:+17275550142">(727) 555-0142</a>
+          <a href="#book">Book online any time</a>
+        </div>
+        <table class="hours" aria-label="Opening hours">
+          <tr><td>Tuesday – Friday</td><td>9am – 7pm</td></tr>
+          <tr><td>Saturday</td><td>8am – 4pm</td></tr>
+          <tr class="closed"><td>Sunday – Monday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <form class="demo-form" id="book">
+        <h3>Request an appointment</h3>
+        <p>We'll text you within a few hours to confirm a time.</p>
+        <div class="two">
+          <div class="field"><label for="n">Name</label><input id="n" autocomplete="name" required></div>
+          <div class="field"><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="s">Service</label><select id="s"><option>Cut and style</option><option>Color or balayage</option><option>Blowout</option><option>Keratin smoothing</option><option>Free color consult</option><option>Bridal or event</option></select></div>
+        <div class="field"><label for="w">Best days and times</label><input id="w" placeholder="e.g. Thursday after 4"></div>
+        <button class="btn btn-plum" type="submit">Request appointment</button>
+        <p class="form-note" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span data-year></span> Marlowe &amp; Moss Hair Studio (fictional)</span>
+    <span>Website by <a href="/">Causeway Studio</a>, Dunedin</span>
+  </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>

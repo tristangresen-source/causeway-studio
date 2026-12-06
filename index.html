@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causeway Studio · Websites for Dunedin-area small businesses</title>
+<meta name="description" content="Causeway Studio builds fast, mobile-friendly websites for small businesses around Dunedin, FL. $300 to build, $40 a month, and Tristan handles everything.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/700.css">
+<style>
+:root{
+  --navy:#0F2438; --navy-2:#16324B; --gulf:#1B5E7A; --foam:#EEF4F6; --sand:#EFD9A7;
+  --mango:#FFB547; --ink:#0C1B2A; --muted:#5A6B78; --line:#D5E1E6;
+  --display:"Archivo",system-ui,sans-serif; --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--foam);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+.site-header{position:sticky;top:0;z-index:30;background:rgba(15,36,56,.94);backdrop-filter:blur(10px);color:#fff}
+.nav-row{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand svg{flex:none}
+.site-nav{display:flex;align-items:center;gap:30px}
+.site-nav a{text-decoration:none;font-size:15px;color:#CFDCE4;font-weight:600}
+.site-nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:15px 24px;font:700 15.5px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-mango{background:var(--mango);color:var(--ink)}
+.btn-mango:hover{background:#FFC468}
+.btn-line{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.site-nav .btn{padding:10px 18px;color:var(--ink)}
+.menu-toggle{display:none;background:none;border:2px solid rgba(255,255,255,.4);border-radius:10px;padding:8px 14px;font:700 14px var(--sans);color:#fff}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:96px 0 0}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,7vw,100px);line-height:.96;letter-spacing:-.035em;max-width:12em}
+.hero-sub{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-top:40px}
+.hero-sub p{font-size:20px;color:#C3D3DD;max-width:30em}
+.price-line{font-family:var(--display);font-weight:700;font-size:22px;color:var(--sand);margin-top:14px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.bridge{display:block;width:100%;height:auto;margin-top:64px}
+.bridge .deck{stroke:var(--sand)}
+@media (prefers-reduced-motion:no-preference){
+  .bridge .deck{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.4s cubic-bezier(.6,0,.2,1) .2s forwards}
+  .bridge .pier{opacity:0;animation:fadein .6s ease forwards}
+  .hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-sub{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+section{padding:110px 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,62px);line-height:1;letter-spacing:-.03em;color:var(--navy)}
+.lead{font-size:19px;color:var(--muted);max-width:34em;margin-top:18px}
+
+
+/* live client */
+.live{padding-bottom:0}
+.live-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.live-tag{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--gulf);margin-bottom:16px}
+.live-tag span{width:10px;height:10px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 5px rgba(43,182,115,.18)}
+.btn-navy{background:var(--navy);color:#fff;margin-top:30px}
+.btn-navy:hover{background:var(--navy-2)}
+.live-card .screen{height:480px}
+.live-card:hover .screen img{transform:translateY(calc(-100% + 480px))}
+@media (max-width:1000px){.live-grid{grid-template-columns:1fr;gap:40px}.live-card .screen{height:360px}.live-card:hover .screen img{transform:translateY(calc(-100% + 360px))}}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px;margin-top:56px}
+.site-card{text-decoration:none;display:block}
+.browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(15,36,56,.55);border:1px solid var(--line)}
+.browser-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#F6F9FA;border-bottom:1px solid var(--line)}
+.browser-bar i{width:9px;height:9px;border-radius:50%;background:#D3DDE2}
+.browser-bar span{margin-left:12px;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px}
+.screen{height:420px;overflow:hidden;position:relative}
+.screen img{width:100%;transition:transform 5s cubic-bezier(.45,0,.55,1)}
+.site-card:hover .screen img,.site-card:focus-visible .screen img{transform:translateY(calc(-100% + 420px))}
+.card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+.card-meta h3{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.01em}
+.card-meta p{color:var(--muted);font-size:15px}
+.card-meta .open{font-weight:700;font-size:15px;color:var(--gulf);white-space:nowrap}
+.work-note{margin-top:30px;color:var(--muted);font-size:15px}
+
+/* pricing */
+.pricing{background:#fff}
+.price-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:56px}
+.tier{border-radius:22px;padding:40px}
+.tier.build{background:var(--navy);color:#fff}
+.tier.care{background:var(--foam);border:2px solid var(--line)}
+.tier h3{font-family:var(--display);font-weight:700;font-size:22px}
+.amount{font-family:var(--display);font-weight:800;font-size:76px;letter-spacing:-.04em;line-height:1;margin:16px 0 6px}
+.amount small{font-family:var(--sans);font-weight:600;font-size:18px;letter-spacing:0}
+.tier .how{font-size:15.5px;color:#B5C7D2}
+.tier.care .how{color:var(--muted)}
+.tier ul{list-style:none;margin-top:28px;display:grid;gap:13px}
+.tier li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:16px}
+.tier li svg{margin-top:3px}
+.tier .btn{margin-top:32px}
+.yearly{margin-top:22px;padding:16px 18px;background:#fff;border-radius:14px;font-size:15.5px}
+.yearly b{font-family:var(--display);font-size:19px}
+.extras{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.extra{border:2px solid var(--line);border-radius:16px;padding:22px}
+.extra b{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.02em;color:var(--navy)}
+.extra span{font-size:15px;color:var(--muted)}
+.extra.free{background:#FFF6E3;border-color:#F3DDAD}
+
+/* steps */
+.steps{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+.steps li{position:relative;padding:0 22px 0 0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--sand);font-family:var(--display);font-weight:800;font-size:20px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:24px;left:48px;right:0;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps h3{font-family:var(--display);font-weight:700;font-size:19px;margin:20px 0 8px;color:var(--navy)}
+.steps p{font-size:15.5px;color:var(--muted)}
+.steps .when{display:block;font-size:13.5px;font-weight:700;color:var(--gulf);margin-top:8px}
+
+/* faq + about */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.about{background:var(--navy);color:#fff;border-radius:26px;padding:44px}
+.about h2{color:#fff;font-size:clamp(32px,3.6vw,46px)}
+.about p{color:#C3D3DD;margin-top:18px;font-size:17.5px}
+.about .contact{margin-top:28px;display:grid;gap:6px;font-weight:700}
+.about .contact a{color:var(--sand);text-decoration:none}
+details{border-bottom:2px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:700;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font-family:var(--display);font-size:28px;color:var(--gulf);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 30px 22px 0;color:var(--muted)}
+
+/* sample form */
+.sample{background:var(--gulf);color:#fff}
+.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.sample h2{color:#fff}
+.sample .lead{color:#D6E7EE}
+.promise{margin-top:28px;display:grid;gap:12px;font-size:17px}
+.promise span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mango);margin-right:12px}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:36px}
+form h3{font-family:var(--display);font-weight:800;font-size:28px;color:var(--navy);letter-spacing:-.02em}
+form > p{color:var(--muted);font-size:15px;margin:4px 0 22px}
+.field{display:grid;gap:6px;margin-bottom:15px}
+.field label{font-size:14px;font-weight:700}
+.field input,.field select,.field textarea{font:16px var(--sans);padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gulf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{width:100%}
+.form-alt{margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
+.form-alt a{color:var(--gulf);font-weight:700}
+
+footer{background:var(--ink);color:#8FA3B1;font-size:14px;padding:30px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+
+@media (max-width:1000px){
+  .hero-sub,.price-grid,.split,.sample-grid{grid-template-columns:1fr;gap:40px}
+  .hero-actions{justify-content:flex-start}
+  .extras{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li{padding:0 0 0 70px}
+  .steps li::before{position:absolute;left:0;top:0}
+  .steps li::after{left:23px;top:48px;bottom:-28px;right:auto;width:2px;height:auto}
+  .steps h3{margin-top:8px}
+}
+@media (max-width:860px){
+  .menu-toggle{display:block}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:74px;background:var(--navy);flex-direction:column;align-items:stretch;padding:8px 28px 24px;gap:0}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .site-nav .btn{margin-top:14px;border-bottom:0}
+  .work-grid{grid-template-columns:1fr}
+  .screen{height:340px}
+  .site-card:hover .screen img{transform:translateY(calc(-100% + 340px))}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:76px 0}
+  .hero{padding-top:64px}
+  .hero h1{font-size:clamp(38px,11vw,48px)}
+  .brand{font-size:17px}
+  .tier,.about,form{padding:26px}
+  .amount{font-size:60px}
+  .extras,.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top">
+      <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M1 8h32" stroke="#EFD9A7" stroke-width="3" stroke-linecap="round"/><path d="M5 8v8M13 8v8M21 8v8M29 8v8" stroke="#EFD9A7" stroke-width="2.5" stroke-linecap="round"/><path d="M1 19c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" stroke="#5FA8C2" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      Causeway Studio
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="site-nav" id="nav">
+      <a href="#live">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#questions">Questions</a>
+      <a class="btn btn-mango" href="#sample">Get a free sample</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-bottom:0">
+    <div class="wrap">
+      <h1>Websites for the small businesses that make Dunedin.</h1>
+      <div class="hero-sub">
+        <div>
+          <p>I build fast, good-looking sites for salons, lawn crews, shops, trucks and trades around north Pinellas. You get a site customers can find on Google and call from their phone. I handle the hosting, the updates and the tech.</p>
+          <p class="price-line">$300 to build. $40 a month. I handle everything.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-mango" href="#sample">Get a free sample homepage</a>
+          <a class="btn btn-line" href="#work">See example sites</a>
+        </div>
+      </div>
+    </div>
+    <svg class="bridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+      <path class="deck" d="M0 52 L1440 52" stroke-width="5" fill="none"/>
+      <g class="pier" fill="#EFD9A7" opacity=".9">
+        <rect x="90" y="52" width="10" height="56" style="animation-delay:.4s"/><rect x="290" y="52" width="10" height="56" style="animation-delay:.6s"/><rect x="490" y="52" width="10" height="56" style="animation-delay:.8s"/><rect x="690" y="52" width="10" height="56" style="animation-delay:1s"/><rect x="890" y="52" width="10" height="56" style="animation-delay:1.2s"/><rect x="1090" y="52" width="10" height="56" style="animation-delay:1.4s"/><rect x="1290" y="52" width="10" height="56" style="animation-delay:1.6s"/>
+      </g>
+      <path d="M0 108 C60 98 120 98 180 108 S300 118 360 108 S480 98 540 108 S660 118 720 108 S840 98 900 108 S1020 118 1080 108 S1200 98 1260 108 S1380 118 1440 108 L1440 150 L0 150 Z" fill="#1B5E7A"/>
+      <path d="M0 126 C80 118 160 118 240 126 S400 134 480 126 S640 118 720 126 S880 134 960 126 S1120 118 1200 126 S1360 134 1440 126 L1440 150 L0 150 Z" fill="#EEF4F6"/>
+    </svg>
+  </section>
+
+  <section class="live" id="live">
+    <div class="wrap live-grid">
+      <div>
+        <p class="live-tag"><span></span>Live and in use</p>
+        <h2>Carl Gresen, Luxury Real Estate</h2>
+        <p class="lead">A full website for a Tampa Bay real estate agent with 26 years in the business: listings, recent sales, community guides and a home-value request form. Designed, built and hosted by Causeway Studio.</p>
+        <a class="btn btn-navy" href="https://carl-gresen.onrender.com/" target="_blank" rel="noopener">Visit carl-gresen.onrender.com</a>
+      </div>
+      <a class="site-card live-card" href="https://carl-gresen.onrender.com/" target="_blank" rel="noopener" aria-label="Open Carl Gresen's website">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>carl-gresen.onrender.com</span></div><div class="screen"><img src="img/carl.jpg" alt="Carl Gresen Luxury Real Estate website" loading="lazy"></div></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Example sites</h2>
+      <p class="lead">Four more sites built for made-up local businesses, to show the range: each has its own look. Hover over one to scroll through it, or open the full site.</p>
+      <div class="work-grid">
+        <a class="site-card" href="demos/salon/">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Example: hair salon</span></div><div class="screen"><img src="img/salon.jpg" alt="Marlowe and Moss Hair Studio example website" loading="lazy"></div></div>
+          <div class="card-meta"><div><h3>Marlowe &amp; Moss</h3><p>Hair salon, with a service menu and booking requests</p></div><span class="open">Open site</span></div>
+        </a>
+        <a class="site-card" href="demos/lawn/">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Example: lawn care</span></div><div class="screen"><img src="img/lawn.jpg" alt="Gulfside Lawn and Landscape example website" loading="lazy"></div></div>
+          <div class="card-meta"><div><h3>Gulfside Lawn</h3><p>Lawn care, with plans, prices and a quote form</p></div><span class="open">Open site</span></div>
+        </a>
+        <a class="site-card" href="demos/auto/">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Example: auto repair</span></div><div class="screen"><img src="img/auto.jpg" alt="Bayline Auto and Tire example website" loading="lazy"></div></div>
+          <div class="card-meta"><div><h3>Bayline Auto &amp; Tire</h3><p>Auto repair, with an up-front price board</p></div><span class="open">Open site</span></div>
+        </a>
+        <a class="site-card" href="demos/tacos/">
+          <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Example: food truck</span></div><div class="screen"><img src="img/tacos.jpg" alt="Salt and Lime Taco Truck example website" loading="lazy"></div></div>
+          <div class="card-meta"><div><h3>Salt &amp; Lime</h3><p>Food truck, with a weekly location schedule and catering</p></div><span class="open">Open site</span></div>
+        </a>
+      </div>
+      <p class="work-note">These businesses are made up, so the names, prices and reviews are examples. Your site uses your real photos, services and Google reviews.</p>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing</h2>
+      <p class="lead">One build price, one monthly price. No contract, and you can cancel any time with 30 days' notice.</p>
+      <div class="price-grid">
+        <div class="tier build">
+          <h3>Your website</h3>
+          <div class="amount">$300<small> one time</small></div>
+          <p class="how">Half to start, half when your site goes live.</p>
+          <ul>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#FFB547" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>A mobile-friendly site of 1 to 3 pages, designed for your business</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#FFB547" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Your photos, logo, services, prices and hours</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#FFB547" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Your real Google reviews shown on the page</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#FFB547" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap-to-call button, a quote or booking form, and a map</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#FFB547" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Linked from your Google Business listing</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#FFB547" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Live within 7 days of getting your info</li>
+          </ul>
+          <a class="btn btn-mango" href="#sample">Start with a free sample</a>
+        </div>
+        <div class="tier care">
+          <h3>Care plan</h3>
+          <div class="amount" style="color:var(--navy)">$40<small> a month</small></div>
+          <p class="how">Starts when your site goes live.</p>
+          <ul>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Hosting and the security certificate (the padlock)</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Your web address renewed every year</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Form messages sent to your phone or email</li>
+            <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 30 minutes of changes every month: new prices, hours, photos or specials</li>
+          </ul>
+          <div class="yearly"><b>$400 a year</b> if you pay up front. That's two months free.</div>
+        </div>
+      </div>
+      <div class="extras">
+        <div class="extra free"><b>Included</b><span>Website down or expired? I reconnect your existing web address to the new site.</span></div>
+        <div class="extra"><b>$50</b><span>Each extra page, like a gallery or a separate menu.</span></div>
+        <div class="extra"><b>$75</b><span>Online booking or a full menu set up on your site.</span></div>
+        <div class="extra"><b>$50</b><span>Google Business Profile cleanup: hours, photos and categories.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>From hello to live in about two weeks</h2>
+      <ol class="steps">
+        <li><h3>Free sample</h3><p>I build a sample homepage for your business so you can see it before paying anything.</p><span class="when">1 to 2 days</span></li>
+        <li><h3>Quick call</h3><p>Ten minutes to answer questions and agree on what goes on the site.</p><span class="when">10 minutes</span></li>
+        <li><h3>Deposit and details</h3><p>Pay $150 by card, then send your logo, photos, services and hours.</p><span class="when">Same day</span></li>
+        <li><h3>Build and launch</h3><p>Your real content goes in, your web address is connected and the site goes live.</p><span class="when">Within 7 days</span></li>
+        <li><h3>I look after it</h3><p>Hosting, renewals and monthly changes handled. You just text me what to update.</p><span class="when">Every month</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="questions" style="padding-top:0">
+    <div class="wrap split">
+      <div class="about">
+        <h2>Hi, I'm Tristan</h2>
+        <p>I'm a web developer based in Dunedin. I started Causeway Studio because so many great local businesses have five-star reviews and no website, or a site that broke years ago.</p>
+        <p>You deal with me directly, from the first sample to every change after launch. No agency, no call center.</p>
+        <div class="contact">
+          <a href="tel:+17276486904">(727) 648-6904</a>
+        </div>
+      </div>
+      <div>
+        <h2>Questions</h2>
+        <div style="margin-top:30px">
+          <details><summary>Is the sample really free?</summary><p>Yes. I build a sample homepage for your business with no cost and nothing to sign. If you don't like it, that's the end of it.</p></details>
+          <details><summary>Do I need my own web address?</summary><p>No. If you have one, I'll use it. If you don't, I'll help you pick one, and it's registered in your name.</p></details>
+          <details><summary>Who owns the site?</summary><p>You own your web address and everything on your site. If you ever cancel, I hand both over.</p></details>
+          <details><summary>Is there a contract?</summary><p>No. The care plan is month to month, and you can cancel any time with 30 days' notice.</p></details>
+          <details><summary>I already have a website. Can you help?</summary><p>Yes. If it's broken, outdated or hard to use on a phone, I'll rebuild it and move your existing web address over at no extra cost.</p></details>
+          <details><summary>How do I pay?</summary><p>By card through Stripe: a secure link for the $150 deposit, the rest at launch, then $40 a month charged automatically.</p></details>
+          <details><summary>What if I need changes later?</summary><p>Just text me. Up to 30 minutes of changes a month are included, which covers most updates like new prices, hours or photos.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sample" id="sample">
+    <div class="wrap sample-grid">
+      <div>
+        <h2>Get a free sample homepage</h2>
+        <p class="lead">Tell me your business name and I'll build a sample homepage for you, usually within two days. No cost and nothing to sign.</p>
+        <div class="promise">
+          <span>Built from your real services and reviews</span>
+          <span>Sent to you as a private link</span>
+          <span>No pressure if it's not for you</span>
+        </div>
+      </div>
+      <form id="sample-form">
+        <h3>Your business</h3>
+        <p>This opens a text to me with your details filled in.</p>
+        <div class="two">
+          <div class="field"><label for="n">Your name</label><input id="n" autocomplete="name" required></div>
+          <div class="field"><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="b">Business name</label><input id="b" required></div>
+        <div class="field"><label for="t">Type of business</label><select id="t"><option>Salon, barber or spa</option><option>Lawn care or landscaping</option><option>Auto repair or detailing</option><option>Restaurant or food truck</option><option>Cleaning or home services</option><option>Something else</option></select></div>
+        <div class="field"><label for="s">Current website, if you have one</label><input id="s" placeholder="Leave blank if you don't"></div>
+        <button class="btn btn-mango" type="submit">Request my free sample</button>
+        <p class="form-alt">Rather call? <a href="tel:+17276486904">(727) 648-6904</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> Causeway Studio · Dunedin, Florida</span>
+    <span><a href="tel:+17276486904">(727) 648-6904</a></span>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.querySelector('.menu-toggle'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='Menu';});});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  document.getElementById('sample-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim()};
+    var body='Name: '+v('n')+'\nPhone: '+v('p')+'\nBusiness: '+v('b')+'\nType: '+v('t')+'\nCurrent website: '+(v('s')||'none')+'\n';
+    location.href='sms:+17276486904?&body='+encodeURIComponent('Free sample request\n'+body);
+  });
+})();
+</script>
+</body>
+</html>

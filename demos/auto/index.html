@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bayline Auto &amp; Tire · Clearwater, FL (demo)</title>
+<meta name="description" content="A demo auto repair website by Causeway Studio. Bayline Auto & Tire is a fictional business.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<style>
+:root{
+  --graphite:#1A1D20; --steel:#262B30; --steel-2:#323940; --yellow:#F2C230; --concrete:#EDEEEB;
+  --line:#3A4148; --muted:#9AA3AB; --ink:#16181A; --red:#D6452F;
+  --cond:"Barlow Condensed",Impact,sans-serif; --sans:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--concrete);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.demo-bar{background:#000;color:#fff;font-size:13px;text-align:center;padding:7px 16px}
+.demo-bar a{color:var(--yellow)}
+
+.site-header{position:sticky;top:0;z-index:20;background:var(--graphite);color:#fff;border-bottom:1px solid var(--line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{text-decoration:none;font-family:var(--cond);font-weight:800;font-size:30px;letter-spacing:.01em;line-height:1;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:12px;height:30px;background:var(--yellow);transform:skewX(-14deg)}
+.brand span{color:var(--yellow)}
+.site-nav{display:flex;align-items:center;gap:28px}
+.site-nav a{text-decoration:none;font-size:15.5px;color:#D5DADE}
+.site-nav a:hover{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;font:600 16px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;border-radius:4px;transition:background .2s,color .2s}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-yellow:hover{background:#FFD449}
+.btn-outline{border-color:#5B646C;color:#fff}
+.btn-outline:hover{border-color:var(--yellow);color:var(--yellow)}
+.site-nav .btn{padding:11px 18px;color:var(--ink)}
+.site-nav .btn:hover{color:var(--ink)}
+.call{font-weight:600;color:#fff!important}
+.menu-toggle{display:none;background:none;border:2px solid #5B646C;border-radius:4px;padding:8px 14px;font:600 14px var(--sans);color:#fff}
+
+/* hero */
+.hero{background:var(--graphite);color:#fff;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.hero-copy{padding:90px 60px 90px 0;display:flex;flex-direction:column;justify-content:center}
+.open-now{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#C9D0D5;margin-bottom:22px}
+.open-now::before{content:"";width:9px;height:9px;border-radius:50%;background:#53C27A;box-shadow:0 0 0 5px rgba(83,194,122,.18)}
+.hero h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(54px,7.4vw,112px);line-height:.88;letter-spacing:-.005em}
+.hero h1 span{display:block;color:var(--yellow)}
+.hero p{font-size:19px;color:#C9D0D5;max-width:29em;margin:26px 0 34px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-photo{position:relative;margin-right:calc(50% - 50vw)}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-photo::before{content:"";position:absolute;z-index:1;left:-1px;top:0;bottom:0;width:70px;background:var(--graphite);clip-path:polygon(0 0,100% 0,0 100%)}
+.hazard{height:16px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 22px,var(--graphite) 22px 44px)}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:slam .7s cubic-bezier(.2,.8,.2,1) both}
+  .hero p,.hero-actions{animation:fade .8s ease .25s both}
+  .hazard{animation:roll 1.4s linear both}
+}
+@keyframes slam{from{opacity:0;transform:translateX(-30px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes roll{from{background-position:-120px 0}to{background-position:0 0}}
+
+/* trust */
+.trust{background:var(--steel);color:#fff}
+.trust-row{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-row div{padding:26px 24px;border-left:1px solid var(--line)}
+.trust-row div:first-child{border-left:0;padding-left:0}
+.trust-row b{display:block;font-family:var(--cond);font-weight:800;font-size:34px;line-height:1;color:var(--yellow);text-transform:uppercase}
+.trust-row span{color:#B7C0C7;font-size:15px}
+
+section{padding:110px 0}
+h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(40px,5vw,70px);line-height:.92;letter-spacing:-.005em}
+.lead{font-size:19px;color:#535B62;max-width:34em;margin-top:16px}
+
+/* price board */
+.board-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.board{background:var(--graphite);color:#fff;border-radius:6px;padding:12px 30px 22px;box-shadow:0 30px 60px -36px rgba(0,0,0,.55)}
+.board-head,.row{display:grid;grid-template-columns:1fr 120px 110px;gap:16px;align-items:baseline}
+.board-head{font-size:13.5px;color:var(--muted);padding:16px 0 12px;border-bottom:2px solid var(--yellow)}
+.board-head span:nth-child(n+2),.row span:nth-child(n+2){text-align:right}
+.row{padding:16px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-weight:600;font-size:17px}
+.row small{display:block;color:var(--muted);font-size:14px}
+.row .time{color:#C9D0D5;font-size:15px}
+.row .cost{font-family:var(--cond);font-weight:800;font-size:28px;color:var(--yellow);line-height:1}
+.board-foot{margin-top:18px;font-size:14.5px;color:#535B62}
+.side-photo{border-radius:6px;overflow:hidden;aspect-ratio:4/5;margin-top:36px}
+.side-photo img{width:100%;height:100%;object-fit:cover}
+
+/* services */
+.services{background:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#D7DAD6;margin-top:56px;border:2px solid #D7DAD6}
+.svc{background:#fff;padding:32px 30px}
+.svc h3{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:28px;line-height:1}
+.svc p{color:#535B62;font-size:15.5px;margin-top:10px}
+.svc ul{list-style:none;margin-top:14px;font-size:15px;display:grid;gap:4px}
+.svc li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--yellow);margin-right:10px;transform:translateY(-2px)}
+
+/* why */
+.why{background:var(--graphite);color:#fff}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why .lead{color:#C9D0D5}
+.points{margin-top:32px;display:grid;gap:22px}
+.point{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.point .ic{width:44px;height:44px;border-radius:4px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-family:var(--cond);font-weight:800;font-size:22px}
+.point b{font-size:18px}
+.point p{color:#B7C0C7;font-size:15.5px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:230px 230px;gap:12px}
+.mosaic figure{overflow:hidden;border-radius:6px}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .tall{grid-row:span 2}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.rev{background:#fff;border-left:6px solid var(--yellow);padding:28px 28px 24px}
+.rev .stars{color:#D49A00;letter-spacing:2px}
+.rev p{font-size:17.5px;margin:10px 0 14px}
+.rev cite{font-style:normal;color:#6B737A;font-size:14px}
+.note{margin-top:16px;color:#6B737A;font-size:13.5px}
+
+/* booking */
+.book{background:var(--steel);color:#fff}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.book .lead{color:#C9D0D5}
+.shop-info{margin-top:30px;display:grid;gap:10px;font-size:17px}
+.shop-info a{color:var(--yellow);font-weight:600;font-size:26px;font-family:var(--cond);text-decoration:none;letter-spacing:.01em}
+.hours{margin-top:20px;border-collapse:collapse;width:100%;max-width:380px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours td:last-child{text-align:right;color:#fff}
+.hours td:first-child{color:#B7C0C7}
+form.demo-form{background:var(--concrete);color:var(--ink);border-radius:6px;padding:36px}
+form.demo-form h3{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:34px;line-height:1}
+form.demo-form > p{color:#535B62;font-size:15px;margin:6px 0 22px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:14px;font-weight:600}
+.field input,.field select,.field textarea{font:16px var(--sans);padding:13px 14px;border:2px solid #C9CDC8;border-radius:4px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.demo-form .btn{width:100%}
+.form-note{margin-top:14px;font-size:14px;background:#fff;border-left:4px solid var(--yellow);padding:12px 14px}
+
+footer{background:#000;color:#8A939A;font-size:14px;padding:28px 0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{padding:70px 0 50px}
+  .hero-photo{margin:0 -28px;height:340px}
+  .hero-photo::before{display:none}
+  .trust-row{grid-template-columns:1fr 1fr}
+  .trust-row div:nth-child(3){border-left:0;padding-left:0}
+  .trust-row div{border-top:1px solid var(--line)}
+  .board-wrap,.why-grid,.book-grid{grid-template-columns:1fr;gap:44px}
+  .side-photo{display:none}
+  .svc-grid,.rev-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .menu-toggle{display:block}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:74px;background:var(--graphite);flex-direction:column;align-items:stretch;padding:8px 28px 24px;gap:0;border-bottom:1px solid var(--line)}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:13px 0;border-bottom:1px solid var(--line)}
+  .site-nav .btn{margin-top:14px;border-bottom:0}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:76px 0}
+  .hero-photo{margin:0 -20px;height:260px}
+  .board{padding:6px 18px 14px}
+  .board-head,.row{grid-template-columns:1fr 84px;gap:10px}
+  .board-head span:nth-child(2),.row .time{display:none}
+  .two{grid-template-columns:1fr}
+  form.demo-form{padding:24px}
+  .mosaic{grid-template-rows:170px 170px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website by <a href="/">Causeway Studio</a>. Bayline Auto &amp; Tire is a made-up shop, so names, reviews and prices are examples.</div>
+
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Bayline <span>Auto</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="site-nav" id="nav">
+      <a href="#prices">Prices</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Bayline</a>
+      <a href="#book">Hours</a>
+      <a class="call" href="tel:+17275550167">(727) 555-0167</a>
+      <a class="btn btn-yellow" href="#book">Book a drop-off</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="open-now">Open Monday to Saturday on Gulf to Bay Blvd</span>
+        <h1>Honest repairs. <span>Done today.</span></h1>
+        <p>Brakes, A/C, tires and check-engine lights for every make. We call with a price before we touch anything, and most jobs are done the same day.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#book">Book a drop-off</a>
+          <a class="btn btn-outline" href="tel:+17275550167">Call (727) 555-0167</a>
+        </div>
+      </div>
+      <div class="hero-photo"><img src="img/hero.jpg" alt="Mechanic working under the hood of a car" width="2000" height="1333"></div>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="trust">
+    <div class="wrap trust-row">
+      <div><b>24 months</b><span>24,000-mile warranty on repairs</span></div>
+      <div><b>Same day</b><span>On most brake and A/C jobs</span></div>
+      <div><b>Free</b><span>Check-engine scan with any service</span></div>
+      <div><b>4.8 stars</b><span>From Clearwater drivers on Google</span></div>
+    </div>
+  </div>
+
+  <section id="prices">
+    <div class="wrap board-wrap">
+      <div>
+        <h2>Prices up front</h2>
+        <p class="lead">These are our most common jobs. The price you see is the price you pay for most cars, and we'll call first if yours needs something different.</p>
+        <div class="side-photo"><img src="img/tech.jpg" alt="Smiling mechanic standing next to an open engine bay" loading="lazy"></div>
+      </div>
+      <div>
+        <div class="board" role="table" aria-label="Common services and prices">
+          <div class="board-head" role="row"><span role="columnheader">Service</span><span role="columnheader">Usually takes</span><span role="columnheader">Price</span></div>
+          <div class="row" role="row"><span role="cell"><b>Full synthetic oil change</b><small>Up to 5 quarts, filter, 21-point check</small></span><span class="time" role="cell">30 min</span><span class="cost" role="cell">$69</span></div>
+          <div class="row" role="row"><span role="cell"><b>Brake pads, one axle</b><small>Ceramic pads, rotor inspection</small></span><span class="time" role="cell">1.5 hrs</span><span class="cost" role="cell">$189</span></div>
+          <div class="row" role="row"><span role="cell"><b>A/C check and recharge</b><small>Leak test and refrigerant top-off</small></span><span class="time" role="cell">1 hr</span><span class="cost" role="cell">$139</span></div>
+          <div class="row" role="row"><span role="cell"><b>Tire rotation and balance</b><small>All four wheels</small></span><span class="time" role="cell">45 min</span><span class="cost" role="cell">$49</span></div>
+          <div class="row" role="row"><span role="cell"><b>Check-engine diagnosis</b><small>Free with any repair we do</small></span><span class="time" role="cell">45 min</span><span class="cost" role="cell">$89</span></div>
+          <div class="row" role="row"><span role="cell"><b>Battery test and replace</b><small>Includes 3-year battery</small></span><span class="time" role="cell">30 min</span><span class="cost" role="cell">$179</span></div>
+          <div class="row" role="row"><span role="cell"><b>Four-wheel alignment</b><small>Printout before and after</small></span><span class="time" role="cell">1 hr</span><span class="cost" role="cell">$99</span></div>
+        </div>
+        <p class="board-foot">Prices are examples for this demo. European and diesel vehicles may cost more.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>What we fix</h2>
+      <p class="lead">Five bays, three certified techs and the scan tools to work on nearly anything made after 1996.</p>
+      <div class="svc-grid">
+        <div class="svc"><h3>Brakes</h3><p>Squeaks, grinding or a soft pedal.</p><ul><li>Pads and rotors</li><li>Calipers and lines</li><li>Brake fluid flush</li></ul></div>
+        <div class="svc"><h3>A/C and cooling</h3><p>Florida heat is hard on every system.</p><ul><li>Recharge and leak repair</li><li>Compressors</li><li>Radiators and hoses</li></ul></div>
+        <div class="svc"><h3>Tires</h3><p>All major brands, priced the same day.</p><ul><li>New tires installed</li><li>Flat repair</li><li>Alignment</li></ul></div>
+        <div class="svc"><h3>Engine</h3><p>From warning lights to rough idles.</p><ul><li>Diagnostics</li><li>Timing belts</li><li>Spark plugs and coils</li></ul></div>
+        <div class="svc"><h3>Maintenance</h3><p>Keep the warranty valid and the car reliable.</p><ul><li>Oil changes</li><li>Factory service schedules</li><li>Fluids and filters</li></ul></div>
+        <div class="svc"><h3>Electrical</h3><p>When it won't start or the lights act up.</p><ul><li>Batteries and alternators</li><li>Starters</li><li>Wiring repair</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap why-grid">
+      <div>
+        <h2>No surprises on the bill</h2>
+        <p class="lead">You'll never pick up your car to a bigger number than we agreed on.</p>
+        <div class="points">
+          <div class="point"><div class="ic">$</div><div><b>Price before we start</b><p>We call or text with the exact cost and wait for your OK.</p></div></div>
+          <div class="point"><div class="ic">▶</div><div><b>Photos of the problem</b><p>See the worn part yourself before you decide.</p></div></div>
+          <div class="point"><div class="ic">✓</div><div><b>Old parts in the trunk</b><p>Ask and we'll hand back everything we replaced.</p></div></div>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="tall"><img src="img/hands.jpg" alt="Mechanic's hands working a wrench on an engine" loading="lazy"></figure>
+        <figure><img src="img/tire.jpg" alt="Technician tightening lug nuts on a wheel" loading="lazy"></figure>
+        <figure><img src="img/oil.jpg" alt="Fresh oil being poured into an engine" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2>Drivers keep coming back</h2>
+      <div class="rev-grid">
+        <div class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Dealer quoted me $900 for brakes. Bayline did it for under $400 and sent photos of the old pads.”</p><cite>Example review</cite></div>
+        <div class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“A/C died in August. Dropped it off at 8, cold air by lunch. Fair price, no upsell.”</p><cite>Example review</cite></div>
+        <div class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“They told me a repair could wait six months instead of selling it to me today. That's why I trust them.”</p><cite>Example review</cite></div>
+      </div>
+      <p class="note">On a real site, these are the shop's actual Google reviews.</p>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div>
+        <h2>Book a drop-off</h2>
+        <p class="lead">Pick a morning, leave the keys and go about your day. We'll text you the price before any work starts.</p>
+        <div class="shop-info">
+          <a href="tel:+17275550167">(727) 555-0167</a>
+          <span>Gulf to Bay Blvd, Clearwater, FL</span>
+        </div>
+        <table class="hours" aria-label="Shop hours">
+          <tr><td>Monday – Friday</td><td>7:30am – 6pm</td></tr>
+          <tr><td>Saturday</td><td>8am – 2pm</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+      <form class="demo-form">
+        <h3>Your car</h3>
+        <p>We'll confirm your drop-off time by text.</p>
+        <div class="two">
+          <div class="field"><label for="n">Name</label><input id="n" autocomplete="name" required></div>
+          <div class="field"><label for="p">Mobile number</label><input id="p" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="v">Year, make and model</label><input id="v" placeholder="e.g. 2017 Honda CR-V"></div>
+        <div class="field"><label for="i">What's going on?</label><textarea id="i" rows="3" placeholder="e.g. Squeaking when I brake"></textarea></div>
+        <div class="field"><label for="d">Preferred day</label><select id="d"><option>As soon as possible</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+        <button class="btn btn-yellow" type="submit">Request drop-off</button>
+        <p class="form-note" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span data-year></span> Bayline Auto &amp; Tire (fictional)</span>
+    <span>Website by <a href="/">Causeway Studio</a>, Dunedin</span>
+  </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>
