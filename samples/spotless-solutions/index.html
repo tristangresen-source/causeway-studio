@@ -52,7 +52,9 @@ a{color:inherit}
 .hero{padding:56px 0 90px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;right:-180px;top:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--aqua-2) 0,rgba(230,244,242,0) 70%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:end}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,92px);line-height:1;letter-spacing:-.025em;color:var(--navy)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.6vw,96px);line-height:1;letter-spacing:-.025em;color:var(--navy)}
+@media (min-width:961px){.hero h1{font-size:clamp(60px,6.2vw,88px)}}
+.hero h1 .line1{white-space:nowrap}
 .hero h1 .line2{display:block;font-style:italic;color:var(--sea);padding-left:.9em}
 .hero p.lede{font-size:19px;color:var(--muted);max-width:30em;margin:30px 0 34px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -226,7 +228,7 @@ footer a{color:#DCE3EE}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Come home to <span class="line2">a spotless house.</span></h1>
+        <h1><span class="line1">Come home to</span> <span class="line2">spotless.</span></h1>
         <p class="lede">Regular, deep, move-in and move-out, and post-construction cleaning for homes and businesses around Tampa Bay. Fair prices, careful work, and a free estimate with every request.</p>
         <div class="hero-actions">
           <a class="btn btn-navy" href="#estimate">Get a free estimate</a>
