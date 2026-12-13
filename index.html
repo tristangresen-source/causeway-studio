@@ -134,6 +134,17 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,62px);l
 .extra b{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.02em;color:var(--navy)}
 .extra span{font-size:15px;color:var(--muted)}
 .extra.free{background:#FFF6E3;border-color:#F3DDAD}
+.growth{margin-top:28px;display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;border:2px solid var(--gulf);border-radius:22px;padding:40px}
+.growth .tag{font-size:14px;font-weight:700;color:var(--gulf)}
+.growth h3{font-family:var(--display);font-weight:700;font-size:22px;color:var(--navy);margin-top:4px}
+.growth .amount{color:var(--gulf);font-size:60px}
+.growth .how{font-size:15.5px;color:var(--muted)}
+.growth ul{list-style:none;display:grid;gap:14px}
+.growth li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:16px}
+.growth li svg{margin-top:3px}
+.growth li b{color:var(--navy)}
+.pro-note{margin-top:18px;font-size:15.5px;color:var(--muted)}
+.pro-note a{color:var(--gulf);font-weight:700}
 
 /* steps */
 .steps{list-style:none;margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
@@ -184,7 +195,7 @@ footer{background:var(--ink);color:#8FA3B1;font-size:14px;padding:30px 0}
 footer a{color:#fff}
 
 @media (max-width:1000px){
-  .hero-sub,.price-grid,.split,.sample-grid{grid-template-columns:1fr;gap:40px}
+  .hero-sub,.price-grid,.split,.sample-grid,.growth{grid-template-columns:1fr;gap:40px}
   .hero-actions{justify-content:flex-start}
   .extras{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr;gap:28px}
@@ -302,7 +313,7 @@ footer a{color:#fff}
   <section class="pricing" id="pricing">
     <div class="wrap">
       <h2>Simple pricing</h2>
-      <p class="lead">One build price, one monthly price. No contract, and you can cancel any time with 30 days' notice.</p>
+      <p class="lead">One build price, then a monthly plan that fits. No contract, and you can cancel any time with 30 days' notice.</p>
       <div class="price-grid">
         <div class="tier build">
           <h3>Your website</h3>
@@ -331,6 +342,21 @@ footer a{color:#fff}
           <div class="yearly"><b>$400 a year</b> if you pay up front. That's two months free.</div>
         </div>
       </div>
+      <div class="growth" id="growth">
+        <div>
+          <div class="tag">Want more customers from your site?</div>
+          <h3>Growth plan</h3>
+          <div class="amount">$89<small> a month</small></div>
+          <p class="how">Instead of the $40 care plan. Same $300 build. Switch any time.</p>
+        </div>
+        <ul>
+          <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Everything in the care plan</b>, plus:</span></li>
+          <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Instant replies to new customers.</b> When someone fills out your form, they get a friendly email back within a minute, even while you're on a job.</span></li>
+          <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Google review requests.</b> Type in a happy customer's email and they get a link straight to your review page.</span></li>
+          <li><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l5 5L18 2" stroke="#1B5E7A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Monthly report.</b> On the 1st, an email with your site visits, new leads and new reviews.</span></li>
+        </ul>
+      </div>
+      <p class="pro-note">Need online booking, an AI assistant or instant quotes? <a href="tel:+17276486904">Ask about Pro.</a></p>
       <div class="extras">
         <div class="extra free"><b>Included</b><span>Website down or expired? I reconnect your existing web address to the new site.</span></div>
         <div class="extra"><b>$50</b><span>Each extra page, like a gallery or a separate menu.</span></div>
