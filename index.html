@@ -129,7 +129,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,4.6vw,62px);l
 .tier .btn{margin-top:32px}
 .yearly{margin-top:22px;padding:16px 18px;background:#fff;border-radius:14px;font-size:15.5px}
 .yearly b{font-family:var(--display);font-size:19px}
-.extras{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.extras{margin-top:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .extra{border:2px solid var(--line);border-radius:16px;padding:22px}
 .extra b{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.02em;color:var(--navy)}
 .extra span{font-size:15px;color:var(--muted)}
@@ -198,6 +198,7 @@ footer a{color:#fff}
   .hero-sub,.price-grid,.split,.sample-grid,.growth{grid-template-columns:1fr;gap:40px}
   .hero-actions{justify-content:flex-start}
   .extras{grid-template-columns:1fr 1fr}
+  .extras .extra:last-child{grid-column:span 2}
   .steps{grid-template-columns:1fr;gap:28px}
   .steps li{padding:0 0 0 70px}
   .steps li::before{position:absolute;left:0;top:0}
@@ -224,6 +225,7 @@ footer a{color:#fff}
   .tier,.about,form{padding:26px}
   .amount{font-size:60px}
   .extras,.two{grid-template-columns:1fr}
+  .extras .extra:last-child{grid-column:auto}
 }
 </style>
 </head>
@@ -362,6 +364,7 @@ footer a{color:#fff}
         <div class="extra"><b>$50</b><span>Each extra page, like a gallery or a separate menu.</span></div>
         <div class="extra"><b>$75</b><span>Online booking or a full menu set up on your site.</span></div>
         <div class="extra"><b>$50</b><span>Google Business Profile cleanup: hours, photos and categories.</span></div>
+        <div class="extra"><b>$150</b><span>Spanish version of your site, with an English/Spanish switch at the top.</span></div>
       </div>
     </div>
   </section>
