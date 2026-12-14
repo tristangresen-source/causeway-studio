@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo 3D demo · Causeway Studio</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140c1c;--ink:#f4ece4;--dim:#b9a9b8;--coral:#ff5a3c;--teal:#2fd1bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,header{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 22px Syne,sans-serif}.logo span{color:var(--coral)}
+nav{display:flex;gap:22px;font-size:15px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--coral);color:#1a0a08;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff40}
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:64px}
+.hero h1{font-size:96px;max-width:9ch;letter-spacing:-.03em}
+.hero p{font-size:20px;color:var(--dim);max-width:34ch;margin:22px 0 30px}
+.row{display:flex;gap:12px}
+.split{min-height:100vh;display:flex;align-items:center}
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;width:100%}
+.split.right .card{grid-column:2}
+.card{padding:40px;border-radius:24px;background:color-mix(in srgb,var(--bg) 70%,transparent);box-shadow:inset 0 0 0 1px #ffffff14}
+.card h2{font-size:52px;margin-bottom:16px}.card p{color:var(--dim);margin:0 0 20px}
+.stats{display:flex;gap:28px}.stats b{display:block;font:800 44px Syne,sans-serif;color:var(--teal)}.stats span{font-size:14px;color:var(--dim)}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header><div class="wrap"><div class="logo">halo<span>.</span></div><nav><span>Sound</span><span>Design</span><span>Specs</span></nav><span class="btn">Pre-order</span></div></header>
+<main>
+<section class="hero"><div class="wrap"><h1>Sound you can almost touch.</h1><p>Halo is a sculpted wireless speaker that fills a room with 360° sound.</p><div class="row"><span class="btn">Pre-order — $249</span><span class="btn ghost">See how it works</span></div></div></section>
+<section class="split right"><div class="wrap"><div class="card"><h2>Every seat is the best seat.</h2><p>Six drivers arranged in a ring push sound out evenly in every direction.</p><div class="stats"><div><b>360°</b><span>sound field</span></div><div><b>6</b><span>drivers</span></div></div></div></div></section>
+<section class="split"><div class="wrap"><div class="card"><h2>Shaped by the sound itself.</h2><p>The flowing shell is tuned to spread sound evenly and cancel harsh echoes.</p><div class="stats"><div><b>1.4 kg</b><span>weight</span></div><div><b>3</b><span>finishes</span></div></div></div></div></section>
+<section class="split"></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const canvas=document.getElementById('gl');
+if(window.THREE){
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x140c1c,.045);
+  const cam=new THREE.PerspectiveCamera(40,1,.1,100);
+  scene.add(new THREE.AmbientLight(0x402040,.6));
+  const key=new THREE.PointLight(0xff5a3c,3.2,30);key.position.set(5,3,4);scene.add(key);
+  const rim=new THREE.PointLight(0x2fd1bd,3,30);rim.position.set(-5,-2,-3);scene.add(rim);
+  const top=new THREE.DirectionalLight(0xfff1e6,1.1);top.position.set(0,6,3);scene.add(top);
+  const group=new THREE.Group();scene.add(group);
+  const shell=new THREE.Mesh(new THREE.TorusKnotGeometry(1.05,.36,200,32,2,3),new THREE.MeshPhysicalMaterial({color:0xf2e6dc,metalness:.55,roughness:.18,clearcoat:1,clearcoatRoughness:.08}));
+  group.add(shell);
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.55,48,48),new THREE.MeshStandardMaterial({color:0xff5a3c,emissive:0xff3a1c,emissiveIntensity:.9,roughness:.3}));group.add(core);
+  const ring=new THREE.Group();group.add(ring);
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const d=new THREE.Mesh(new THREE.TorusGeometry(.16,.035,16,48),new THREE.MeshStandardMaterial({color:0x2fd1bd,emissive:0x2fd1bd,emissiveIntensity:.7}));d.position.set(Math.cos(a)*2.1,0,Math.sin(a)*2.1);d.lookAt(0,0,0);ring.add(d)}
+  const waves=[];
+  for(let i=0;i<4;i++){const w=new THREE.Mesh(new THREE.RingGeometry(1,1.02,128),new THREE.MeshBasicMaterial({color:0xff9a7a,transparent:true,opacity:0,side:THREE.DoubleSide}));w.rotation.x=Math.PI/2;w.userData.o=i/4;scene.add(w);waves.push(w)}
+  const N=1200,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const r=6+Math.random()*18,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);pos.set([r*Math.sin(p)*Math.cos(t),r*Math.cos(p)*.6,r*Math.sin(p)*Math.sin(t)],i*3)}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd9c8,size:.05,transparent:true,opacity:.75,depthWrite:false}));scene.add(dust);
+  const keys=[[0,0,9,2.3,0,1],[-1.5,1.2,7,-2.2,0,1.05],[1.5,-.6,7,2.2,.2,1.05],[0,0,4.6,0,0,1.2]];
+  const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+  let cur=0;
+  const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+  addEventListener('resize',resize);resize();
+  const clock=new THREE.Clock();
+  const frame=()=>{
+    const t=clock.getElapsedTime();
+    const m=document.documentElement.scrollHeight-innerHeight,target=m>0?scrollY/m:0;
+    cur+=(target-cur)*.06;
+    const s=cur*(keys.length-1),i=Math.min(Math.floor(s),keys.length-2),f=ease(s-i),A=keys[i],B=keys[i+1],k=A.map((v,j)=>lerp(v,B[j],f));
+    cam.position.set(k[0],k[1],k[2]);group.position.set(k[3],k[4]+Math.sin(t*1.2)*.12,0);group.scale.setScalar(k[5]);cam.lookAt(group.position);
+    shell.rotation.x=t*.18+cur*3;shell.rotation.y=t*.25+cur*4;ring.rotation.y=-t*.4-cur*2;core.scale.setScalar(1+Math.sin(t*4)*.06);
+    waves.forEach(w=>{const p=(t*.35+w.userData.o)%1;w.scale.setScalar(1+p*5);w.material.opacity=(1-p)*.45;w.position.copy(group.position)});
+    dust.rotation.y=t*.02+cur*.6;
+    renderer.render(scene,cam);requestAnimationFrame(frame);
+  };
+  frame();
+}
+}
+</script>
+</body>
+</html>
