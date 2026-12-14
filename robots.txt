@@ -2,5 +2,6 @@ User-agent: *
 Disallow: /demos/
 Disallow: /samples/
 Disallow: /start/
+Disallow: /halo.html
 
 Sitemap: https://causewaystudiofl.com/sitemap.xml

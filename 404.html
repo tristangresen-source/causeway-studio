@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Causeway Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#051018">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--amber:#ffb547;--sand:#efd9a7;--ink:#fffaf0;--dim:#9fb9c4}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;background:#051018;overflow:hidden}
+.sky{position:fixed;inset:0;background:
+  radial-gradient(55% 40% at 50% var(--hz),rgba(255,181,71,.42),transparent 70%),
+  linear-gradient(#071a26 0%,#123f55 calc(var(--hz) - 22%),#c9773a calc(var(--hz) - 2%),#3a2414 calc(var(--hz) - .5%),#0b2230 var(--hz),#051018 100%)}
+:root{--hz:74%}
+.sun{position:fixed;left:50%;top:var(--hz);width:min(22vw,170px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#fff3d4,#ffb547 55%,#f08a2c);
+  clip-path:inset(0 0 50% 0);animation:sink 9s ease-in-out infinite alternate}
+@keyframes sink{from{transform:translate(-50%,-58%)}to{transform:translate(-50%,-44%)}}
+.water{position:fixed;left:0;right:0;top:calc(var(--hz) + 4px);bottom:0;overflow:hidden}
+.water i{position:absolute;left:50%;height:2px;border-radius:2px;background:rgba(255,206,130,.7);transform:translateX(-50%);animation:shim 3.2s ease-in-out infinite}
+@keyframes shim{0%,100%{opacity:.15;transform:translateX(-50%) scaleX(.6)}50%{opacity:.75;transform:translateX(-50%) scaleX(1.1)}}
+.bridge{position:fixed;left:0;top:calc(var(--hz) - 22px);width:58vw;height:60px;pointer-events:none}
+.bridge svg{width:100%;height:100%;overflow:visible}
+main{position:relative;z-index:2;height:100%;display:grid;align-content:start;padding:clamp(28px,7vh,80px) clamp(20px,6vw,72px)}
+a.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 19px Archivo,sans-serif;font-stretch:125%}
+h1{font:800 clamp(64px,13vw,170px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.04em;margin:clamp(20px,6vh,60px) 0 6px}
+h1 span{color:var(--amber)}
+h2{font:800 clamp(24px,3.4vw,40px)/1.1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;margin:0 0 12px;max-width:18ch}
+h2 em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-stretch:normal;color:var(--sand)}
+p{margin:0 0 26px;max-width:40ch;color:#dbe7ec}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#1a1205;background:var(--amber)}
+.btn.g{background:rgba(5,16,24,.45);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,250,240,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn:focus-visible,a.logo:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.foot{position:fixed;z-index:2;left:0;right:0;bottom:18px;text-align:center;font-size:14px;color:#d6e2e7;text-shadow:0 1px 8px #051018}
+.foot a{color:var(--ink)}
+@media(max-width:700px){:root{--hz:76%}.bridge{width:80vw}}
+@media(max-height:700px) and (min-width:701px){:root{--hz:84%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="sun" aria-hidden="true"></div>
+<div class="water" aria-hidden="true" id="water"></div>
+<div class="bridge" aria-hidden="true">
+  <svg viewBox="0 0 620 60" preserveAspectRatio="none">
+    <path d="M0 26 L590 20" stroke="#1a120a" stroke-width="7" fill="none"/>
+    <path d="M0 22 L590 16" stroke="#3b2a1a" stroke-width="2" fill="none"/>
+    <g stroke="#1a120a" stroke-width="5">
+      <path d="M40 28v30M130 27v26M220 26v22M310 25v19M400 24v16M490 23v13M575 22v10"/>
+    </g>
+    <g stroke="#1a120a" stroke-width="2">
+      <path d="M90 25V-6M270 23V1M450 21V7"/><path d="M90 -6h10M270 1h9M450 7h8"/>
+    </g>
+    <path d="M590 16 L604 23 L596 27 L608 31" stroke="#1a120a" stroke-width="3" fill="none" stroke-linejoin="bevel"/>
+  </svg>
+</div>
+<main>
+  <a class="logo" href="/" aria-label="Causeway Studio home">
+    <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><circle cx="15" cy="8" r="6" fill="#ffb547"/><path d="M2 15h26M4 15v6M10 15v6M15 15v6M20 15v6M26 15v6" stroke="#fffaf0" stroke-width="2.2" fill="none"/></svg>
+    Causeway Studio
+  </a>
+  <h1>4<span>0</span>4</h1>
+  <h2>This causeway doesn't go <em>there.</em></h2>
+  <p>The page you were looking for isn't here. It may have moved, or the link had a typo. Here's where you can go instead.</p>
+  <div class="acts">
+    <a class="btn" href="/">Back to the homepage</a>
+    <a class="btn g" href="/#work">See the work</a>
+    <a class="btn g" href="/#pricing">Pricing</a>
+    <a class="btn g" href="/#sample">Get a free sample</a>
+  </div>
+</main>
+<div class="foot">Need a hand? Text Tristan at <a href="sms:+17276486904">(727) 648-6904</a></div>
+<script>
+(function(){var w=document.getElementById('water');if(!w)return;
+  for(var i=0;i<22;i++){var b=document.createElement('i'),k=i/21;
+    b.style.top=(2+Math.pow(k,1.6)*80)+'%';b.style.width=(14+k*120)*(0.5+Math.random())+'px';b.style.marginLeft=((Math.random()-.5)*k*60)+'px';b.style.opacity=.2;
+    b.style.animationDelay=(-Math.random()*3.2).toFixed(2)+'s';b.style.animationDuration=(2.4+Math.random()*1.8).toFixed(2)+'s';w.appendChild(b)}
+})();
+</script>
+</body>
+</html>
