@@ -130,6 +130,8 @@ nav{display:flex;gap:26px;font-size:15px}nav a{text-decoration:none;color:var(--
 header .btn{min-height:44px;padding:0 20px}
 .ml{display:none}
 @media(max-width:820px){nav{display:none}.dl{display:none}.ml{display:inline}header .logo{font-size:17px}}
+.logo,header .btn{white-space:nowrap}
+@media(max-width:420px){header .wrap{gap:10px}header .logo{font-size:16px;gap:8px}header .logo svg{width:26px;height:26px}header .btn{padding:0 16px;font-size:14px}}
 @media(max-width:820px){.intro{align-items:flex-start!important;padding-top:88px}.intro h2{font-size:40px}.intro p{font-size:16px}.intro p+p{display:none}.nav3d{width:46px;height:46px;margin-top:-23px}.caption{bottom:18px}.hint{display:none}}
 </style>
 <div id="veil" role="status" aria-label="Loading Causeway Studio"><div class="lg">
@@ -176,6 +178,7 @@ header .btn{min-height:44px;padding:0 20px}
 <style>
 #show{height:640vh;position:relative}
 #show .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@media(max-width:820px){#filmsec{height:200vh}#show{height:420vh}}
 .intro{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;z-index:2}
 .intro .wrap{width:100%}
 .intro h2{font-size:clamp(40px,6vw,92px);max-width:9ch}
@@ -251,7 +254,7 @@ iframe.live{position:absolute;left:0;top:0;width:1280px;height:832px;border:0;tr
     <div class="stage" id="stage"><canvas id="dev3d" aria-label="3D carousel of website projects"></canvas></div>
     <div class="intro" id="intro"><div class="wrap">
       <h2>Real sites for real <em class="s">businesses.</em></h2>
-      <p>A live client site and four example builds for made-up local businesses, each with its own look. Scroll to tour them, drag to spin, hover a screen to scroll it, or click to open it up.</p><p style="font-size:14px;color:var(--dim);margin-top:12px">Example businesses are made up, so names, prices and reviews are examples. Your site uses your real photos, services and Google reviews.</p>
+      <p>A live client site and four example builds for made-up local businesses, each with its own look. Scroll to tour them, drag to spin, <span class="dl">hover a screen to scroll it, or click to open it up.</span><span class="ml">or tap one to open it up.</span></p><p style="font-size:14px;color:var(--dim);margin-top:12px">Example businesses are made up, so names, prices and reviews are examples. Your site uses your real photos, services and Google reviews.</p>
     </div></div>
     <div class="dots" id="dots" role="tablist" aria-label="Choose a site"></div>
     <button class="nav3d p" id="prev" type="button" aria-label="Previous site">←</button>
