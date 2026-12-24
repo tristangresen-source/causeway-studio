@@ -146,6 +146,19 @@ async function runViewport(browser, label, viewport, shotName) {
   const samplesTouched = await page.evaluate(() => location.pathname.startsWith('/samples/'));
   assert(!samplesTouched, 'homepage should not be a sample route');
 
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+  const motion = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  assert(!motion, label + ': regression check must run with transitions enabled');
+  await page.click('#cw-launch');
+  await new Promise((r) => setTimeout(r, 50));
+  const focusedId = await page.evaluate(() => document.activeElement && document.activeElement.id);
+  assert(focusedId === 'cw-input', label + ': opening chat should focus #cw-input, got ' + focusedId);
+  await page.keyboard.type('how much?');
+  await page.keyboard.press('Enter');
+  await waitFor(page, () => document.getElementById('cw-log').textContent.includes('$300'));
+  await page.keyboard.press('Escape');
+  await waitFor(page, () => !document.getElementById('cw').classList.contains('open'));
+
   await openWidget(page);
   let text = await logText(page);
   assert(/Causeway Studio helper|free sample/i.test(text), 'welcome message missing');

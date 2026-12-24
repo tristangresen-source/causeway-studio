@@ -280,6 +280,15 @@
       .filter(function (n) { return !n.disabled && n.offsetParent !== null; });
   }
 
+  function focusComposer() {
+    var target = input || closeBtn;
+    if (!target) return;
+    target.focus();
+    if (document.activeElement !== target) {
+      requestAnimationFrame(function () { target.focus(); });
+    }
+  }
+
   function setOpen(next) {
     open = next;
     root.classList.toggle('open', open);
@@ -291,7 +300,7 @@
         addMsg('bot', 'Hi — I’m the Causeway Studio helper. Ask about pricing, local work, or a broken site, or start a free sample homepage preview.');
         defaultChips();
       }
-      setTimeout(function () { (input || closeBtn).focus(); }, 30);
+      focusComposer();
     } else {
       (lastFocus && lastFocus.focus ? lastFocus : launch).focus();
     }

@@ -65,13 +65,14 @@ body.cc #cw input{cursor:text}
   transform:translateY(16px) scale(.98);
   transform-origin:100% 100%;
   visibility:hidden;
-  transition:opacity .28s cubic-bezier(.2,.7,.2,1),transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s;
+  transition:opacity .28s cubic-bezier(.2,.7,.2,1),transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear .28s;
 }
 #cw.open #cw-panel{
   pointer-events:auto;
   opacity:1;
   transform:none;
   visibility:visible;
+  transition:opacity .28s cubic-bezier(.2,.7,.2,1),transform .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear 0s;
 }
 
 #cw-head{
