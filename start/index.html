@@ -90,7 +90,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gulf);outline:none}
     <strong>Photos and logo</strong>
     When you press the button, your email app opens with everything above filled in. Before you hit send, attach:
     <ul><li>your logo, if you have one</li><li>3 to 10 photos of your work, your team or your shop</li></ul>
-    Photos from your phone are perfect. You can also text them to <a href="sms:+17276486904">(727) 648-6904</a>.
+    Photos from your phone are perfect. You can also text them to <a href="sms:+17275989188">(727) 598-9188</a>.
   </div>
 
   <button class="btn" type="submit">Open my email to send this</button>
@@ -98,7 +98,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gulf);outline:none}
   <div id="done" role="status"></div>
 </form>
 </main>
-<p class="foot">Questions? Call or text Tristan at <a href="tel:+17276486904">(727) 648-6904</a> or email <a href="mailto:tristan@causewaystudiofl.com">tristan@causewaystudiofl.com</a></p>
+<p class="foot">Questions? Call or text Tristan at <a href="tel:+17275989188">(727) 598-9188</a> or email <a href="mailto:tristan@causewaystudiofl.com">tristan@causewaystudiofl.com</a></p>
 
 <script>
 (function(){
@@ -111,11 +111,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--gulf);outline:none}
     e.preventDefault();
     var biz=document.getElementById('biz').value.trim();
     location.href='mailto:'+TO+'?subject='+encodeURIComponent('Website info: '+biz)+'&body='+encodeURIComponent(text());
-    show('<strong>Your email should be open now.</strong>Attach your logo and photos, then press send. If nothing opened, use the "Copy my answers" button and paste them into an email to '+TO+' or a text to (727) 648-6904.');
+    show('<strong>Your email should be open now.</strong>Attach your logo and photos, then press send. If nothing opened, use the "Copy my answers" button and paste them into an email to '+TO+' or a text to (727) 598-9188.');
   });
   document.getElementById('copy').addEventListener('click',function(){
     var t=text();
-    function ok(){show('<strong>Copied.</strong>Paste it into an email to '+TO+' or a text to (727) 648-6904, and include your photos.');}
+    function ok(){show('<strong>Copied.</strong>Paste it into an email to '+TO+' or a text to (727) 598-9188, and include your photos.');}
     if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){prompt('Copy this:',t)})}else{prompt('Copy this:',t)}
   });
 })();

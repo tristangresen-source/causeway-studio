@@ -245,7 +245,7 @@ async function runViewport(browser, label, viewport, shotName) {
   await waitFor(page, () => /Couldn.t send just now/.test(document.getElementById('cw-log').textContent), 8000);
   text = await logText(page);
   assert(text.includes('tristan@causewaystudiofl.com'), 'failure fallback should include email');
-  assert(text.includes('(727) 648-6904'), 'failure fallback should include phone');
+  assert(text.includes('(727) 598-9188'), 'failure fallback should include phone');
 
   const filtered = errors.filter((e) => !/three|webgl|THREE|Failed to load resource/i.test(e));
   await page.close();
