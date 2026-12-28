@@ -4,8 +4,8 @@
 
   var FORM_API = window.CAUSEWAY_FORM_API || 'https://hlklugcwjhxhwfhbdrpv.supabase.co/functions/v1/sample-request';
   var EMAIL = 'tristan@causewaystudiofl.com';
-  var PHONE = '(727) 648-6904';
-  var TEL = '+17276486904';
+  var PHONE = '(727) 598-9188';
+  var TEL = '+17275989188';
 
   var FACTS = {
     pricing: 'A custom Causeway Studio website is $300 to build: $150 deposit to start, and $150 when it launches. The optional Care Plan is $40/month or $400/year for hosting, edits, SSL, and ongoing support. No long-term contracts.',
